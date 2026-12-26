@@ -104,4 +104,9 @@
       });
     });
   }
+  // 9. Auto-update copyright year
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll('.js-year').forEach(el => {
+    el.textContent = currentYear;
+  });
 })();
