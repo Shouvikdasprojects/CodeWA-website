@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="55%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="12" y1="8" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#67e8f9" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <!-- Speech bubble base -->
+  <path d="M32 6C17.64 6 6 16.95 6 30.45c0 5.36 1.84 10.31 4.96 14.34L7.2 57.2c-.28.93.6 1.76 1.52 1.43l12.9-4.63c3.2.98 6.66 1.51 10.38 1.51 14.36 0 26-10.95 26-24.46S46.36 6 32 6Z" fill="url(#bgGrad)"/>
+  <!-- Glass specular sheen -->
+  <path d="M32 7.5C18.47 7.5 7.5 17.78 7.5 30.45c0 3.2.72 6.23 2.02 8.98C16.5 29 31 24 55.2 26.2 53.2 15.5 43.58 7.5 32 7.5Z" fill="url(#glassShine)"/>
+  <!-- Glass rim stroke -->
+  <path d="M32 6C17.64 6 6 16.95 6 30.45c0 5.36 1.84 10.31 4.96 14.34L7.2 57.2c-.28.93.6 1.76 1.52 1.43l12.9-4.63c3.2.98 6.66 1.51 10.38 1.51 14.36 0 26-10.95 26-24.46S46.36 6 32 6Z" stroke="url(#rimGrad)" stroke-width="1.5"/>
+  <!-- Crisp </> code mark -->
+  <path d="M23.5 23.5L16.5 30.5L23.5 37.5" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40.5 23.5L47.5 30.5L40.5 37.5" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 21L29 40" stroke="#e0f2fe" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

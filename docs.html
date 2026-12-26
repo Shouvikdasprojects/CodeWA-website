@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — CodeWA v1.0.0</title>
+  <meta name="description" content="Official documentation for CodeWA v1.0.0 — Render Free Tier deployment, Neon PostgreSQL, anti-ban pacing, REST API, Webhooks, Plugins, and n8n integration." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="aurora-bg">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/codewa_logo.png" alt="CodeWA" />
+        <span class="brand-text">CodeWA</span>
+        <span class="pill" style="padding:2px 9px;font-size:0.7rem;">Docs v1.0.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">API Reference</a>
+        <a href="https://github.com/Shouvikdasprojects/CodeWA-plugins" target="_blank" rel="noopener">Plugins</a>
+        <a href="https://github.com/Shouvikdasprojects/CodeWA-n8n" target="_blank" rel="noopener">n8n</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☀️</button>
+        <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Dashboard →</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container docs-layout">
+    <aside class="glass docs-sidebar">
+      <input type="search" id="docsSearch" class="docs-search" placeholder="Filter docs…" aria-label="Filter docs" />
+      <nav class="docs-nav">
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Getting Started</div>
+          <a href="#intro">Introduction</a>
+          <a href="#render-deploy">Render Free Tier Deploy</a>
+          <a href="#neon-setup">Neon PostgreSQL Setup</a>
+          <a href="#keep-alive">UptimeRobot Keep-Alive</a>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Core Guides</div>
+          <a href="#auth">API Key Authentication</a>
+          <a href="#sessions">Connect a Session</a>
+          <a href="#sending">Sending Messages</a>
+          <a href="#webhooks">Webhooks &amp; HMAC</a>
+          <a href="#antiban">Anti-Ban Guardrails</a>
+        </div>
+        <div class="docs-nav-group">
+          <div class="docs-nav-title">Ecosystem</div>
+          <a href="#plugins">Plugins &amp; Sandbox</a>
+          <a href="#n8n">n8n Integration</a>
+          <a href="#faq">Troubleshooting</a>
+          <a href="#contributing">Contributing &amp; License</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-content">
+      <section class="glass doc-section" id="intro">
+        <span class="eyebrow">Introduction</span>
+        <h2>Welcome to CodeWA v1.0.0</h2>
+        <p>CodeWA is a modern, self-hosted WhatsApp API Gateway built on NestJS 11, React 19, TypeORM, and the low-RAM Baileys WebSocket engine. It provides a single unified dashboard and REST API on one port.</p>
+        <div class="callout">
+          <strong>Live Demo / Deployment:</strong> <code>https://codewa-api.onrender.com</code> · Swagger UI: <code>/api/docs</code> · Health Check: <code>/api/health</code>
+        </div>
+      </section>
+
+      <section class="glass doc-section" id="render-deploy">
+        <span class="eyebrow">Getting Started</span>
+        <h2>Render Free Tier Deploy (No Docker)</h2>
+        <p>CodeWA ships with a pre-tuned <code>render.yaml</code> blueprint optimized for Render's <strong>512 MB RAM Free Tier</strong>:</p>
+        <ul>
+          <li><strong>Engine:</strong> <code>ENGINE_TYPE=baileys</code> (~30–80 MB RAM/session; avoids Chromium OOM crashes).</li>
+          <li><strong>Memory Cap:</strong> <code>NODE_OPTIONS=--max-old-space-size=384</code> leaves safe headroom for the OS and buffers.</li>
+          <li><strong>DB Pruning:</strong> <code>MESSAGE_RETENTION_DAYS=14</code> keeps Neon's 0.5 GB free tier healthy automatically.</li>
+          <li><strong>Build Command:</strong> <code>PUPPETEER_SKIP_DOWNLOAD=true npm ci --include=dev &amp;&amp; npm --prefix dashboard ci --include=dev &amp;&amp; npm run build:all</code></li>
+        </ul>
+      </section>
+
+      <section class="glass doc-section" id="neon-setup">
+        <span class="eyebrow">Database</span>
+        <h2>Neon PostgreSQL Setup</h2>
+        <p>Create a free Postgres project at <code>neon.tech</code> in the <strong>Singapore</strong> region (matching <code>region: singapore</code> in <code>render.yaml</code>). Paste the direct hostname (without <code>-pooler</code>) into both <code>DATABASE_*</code> and <code>MAIN_DATABASE_*</code> env vars on Render.</p>
+        <table class="doc-table">
+          <thead><tr><th>Render Env Var</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><code>DATABASE_HOST</code> / <code>MAIN_DATABASE_HOST</code></td><td><code>ep-xxx.ap-southeast-1.aws.neon.tech</code></td></tr>
+            <tr><td><code>DATABASE_USERNAME</code> / <code>MAIN_DATABASE_USERNAME</code></td><td><code>neondb_owner</code></td></tr>
+            <tr><td><code>DATABASE_PASSWORD</code> / <code>MAIN_DATABASE_PASSWORD</code></td><td>Your Neon role password</td></tr>
+            <tr><td><code>DATABASE_NAME</code> / <code>MAIN_DATABASE_NAME</code></td><td><code>neondb</code></td></tr>
+            <tr><td><code>DATABASE_SSL</code> / <code>MAIN_DATABASE_SSL</code></td><td><code>true</code> (pre-configured)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="glass doc-section" id="keep-alive">
+        <span class="eyebrow">Operations</span>
+        <h2>UptimeRobot Keep-Alive</h2>
+        <p>Render Free Tier sleeps after 15 minutes of inactivity. Add a free <strong>HTTP(s)</strong> monitor in UptimeRobot pointing to <code>https://codewa-api.onrender.com/api/health</code> with a <strong>5-minute</strong> interval to keep your gateway awake.</p>
+      </section>
+
+      <section class="glass doc-section" id="auth">
+        <span class="eyebrow">Security</span>
+        <h2>API Key Authentication</h2>
+        <p>Find your auto-generated admin password in <strong>Render → codewa-api → Environment → <code>API_MASTER_KEY</code></strong>. Pass it as the <code>X-API-Key</code> header on REST calls or paste it into the Dashboard login screen.</p>
+        <p>Create scoped <strong>Operator</strong> or <strong>Viewer</strong> keys restricted by <code>allowedSessions</code> and <code>allowedChats</code> for AI agents and third-party apps.</p>
+      </section>
+
+      <section class="glass doc-section" id="sessions">
+        <span class="eyebrow">Guide</span>
+        <h2>Connect a WhatsApp Session</h2>
+        <ol>
+          <li>Open the Dashboard → <strong>Sessions → Create Session</strong> (use an alternative phone number).</li>
+          <li>Click <strong>Start</strong>, then scan the <strong>QR Code</strong> or request a <strong>Pairing Code</strong>.</li>
+          <li>Once status shows <code>ready</code>, copy the Session ID for API calls.</li>
+        </ol>
+      </section>
+
+      <section class="glass doc-section" id="sending">
+        <span class="eyebrow">API</span>
+        <h2>Sending Messages</h2>
+        <div class="code-box">
+          <div class="code-box-head"><span>POST /api/sessions/:sessionId/messages/send-text</span><button class="copy-btn">Copy</button></div>
+          <pre><code>curl -X POST https://codewa-api.onrender.com/api/sessions/SESSION_ID/messages/send-text \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"chatId": "919876543210@c.us", "text": "Hello from CodeWA!"}'</code></pre>
+        </div>
+      </section>
+
+      <section class="glass doc-section" id="webhooks">
+        <span class="eyebrow">Events</span>
+        <h2>Webhooks &amp; HMAC Signatures</h2>
+        <p>Register webhooks per session in the Dashboard or via <code>POST /api/sessions/:sessionId/webhooks</code>. Provide a 16+ character secret to verify every incoming delivery against the <code>X-OpenWA-Signature</code> (HMAC-SHA256) header.</p>
+      </section>
+
+      <section class="glass doc-section" id="antiban">
+        <span class="eyebrow">Safety</span>
+        <h2>Anti-Ban Guardrails</h2>
+        <div class="callout warn">
+          <strong>Important:</strong> Unofficial WhatsApp clients always carry some ban risk. Never connect your primary business or personal number.
+        </div>
+        <ul>
+          <li><code>SEND_PACING_ENABLED=true</code> — enforces daily warmup caps &amp; cold-contact limits.</li>
+          <li><code>SIMULATE_TYPING=true</code> — shows a realistic typing indicator before text sends.</li>
+          <li>Use per-session <strong>residential proxies</strong> if hosting IP gets flagged.</li>
+          <li>Avoid cold-blasting strangers; prioritize replies and opted-in users.</li>
+        </ul>
+      </section>
+
+      <section class="glass doc-section" id="plugins">
+        <span class="eyebrow">Extensibility</span>
+        <h2>Plugins &amp; Worker-Thread Sandbox</h2>
+        <p>Download or build any of the 12 plugins from <a href="https://github.com/Shouvikdasprojects/CodeWA-plugins" target="_blank" rel="noopener" style="color:var(--cyan-bright);">CodeWA-plugins</a>, then upload the <code>.zip</code> under <strong>Dashboard → Plugins</strong>. Plugins execute inside Worker Threads with scoped permissions.</p>
+      </section>
+
+      <section class="glass doc-section" id="n8n">
+        <span class="eyebrow">Automation</span>
+        <h2>n8n Integration</h2>
+        <p>Install <code>@shouvikdasprojects/n8n-nodes-codewa</code> from <a href="https://github.com/Shouvikdasprojects/CodeWA-n8n" target="_blank" rel="noopener" style="color:var(--cyan-bright);">CodeWA-n8n</a>. Configure the credential with <strong>Server URL</strong> = <code>https://codewa-api.onrender.com</code> and your <strong>API Key</strong>.</p>
+      </section>
+
+      <section class="glass doc-section" id="faq">
+        <span class="eyebrow">Troubleshooting</span>
+        <h2>Common Issues</h2>
+        <ul>
+          <li><strong><code>nest: not found</code> on Render:</strong> Make sure build command uses <code>--include=dev</code> on both root and <code>dashboard</code>.</li>
+          <li><strong><code>password authentication failed</code>:</strong> Check Neon username spelling (<code>neondb_owner</code>) and remove <code>-pooler</code> from host.</li>
+          <li><strong>Slow first load after idle:</strong> Free Render spins down without UptimeRobot pings.</li>
+        </ul>
+      </section>
+
+      <section class="glass doc-section" id="contributing">
+        <span class="eyebrow">Community</span>
+        <h2>Contributing &amp; License</h2>
+        <p>Contributions, bug reports, and feature requests are welcome at <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener" style="color:var(--cyan-bright);">github.com/Shouvikdasprojects/CodeWA</a> or via email at <strong>shouvikdaswork@gmail.com</strong>.</p>
+        <p>Licensed under the <strong>MIT License</strong> — Copyright © 2026 Shouvik Das (CodeWA), based on OpenWA (MIT).</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>Made with ❤️ by Shouvik Das · CodeWA (MIT License © 2026)</span>
+        <a href="./index.html" style="color:var(--cyan-bright);">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

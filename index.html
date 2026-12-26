@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeWA — Modern Self-Hosted WhatsApp API Gateway</title>
+  <meta name="description" content="CodeWA is a free, self-hosted WhatsApp API Gateway built for developers with low-RAM Baileys engine, anti-ban guardrails, webhooks, plugins, and n8n nodes." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="aurora-bg">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/codewa_logo.png" alt="CodeWA" />
+        <span class="brand-text">CodeWA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#antiban">Anti-Ban</a>
+        <a href="./docs.html">Docs</a>
+        <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">API Ref</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☀️</button>
+        <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener" class="btn btn-glass btn-sm">GitHub</a>
+        <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Dashboard →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badges">
+          <a href="#quickstart" class="pill"><span class="dot pulse"></span> v1.0.0 Released · Deploy Free</a>
+          <span class="pill" id="liveApiStatus"><span class="dot pulse"></span> Checking API…</span>
+        </div>
+
+        <h1>
+          Modern Self-Hosted<br />
+          <span class="grad-text">WhatsApp API Gateway</span>
+        </h1>
+        <p class="hero-sub">
+          Turn any WhatsApp account into a fast, developer-friendly REST API, WebSocket &amp; HMAC Webhook server.
+          Built with low-RAM Baileys, built-in anti-ban pacing, plugins, and n8n nodes.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#quickstart" class="btn btn-primary">Get Started →</a>
+          <a href="./docs.html" class="btn btn-glass">Read Documentation</a>
+          <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener" class="btn btn-glass">Open Swagger API</a>
+        </div>
+
+        <div class="hero-meta">
+          <span>✦ 100% Free &amp; MIT Licensed</span>
+          <span>✦ Low RAM (~30–80 MB / session)</span>
+          <span>✦ Built-in Anti-Ban Guardrails</span>
+          <span>✦ No Docker Required</span>
+        </div>
+
+        <!-- Animated Request -> Phone -> Webhook Preview -->
+        <div class="glass demo-wrap">
+          <div class="demo-card">
+            <div class="demo-head">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <span>POST /messages/send-text</span>
+            </div>
+            <pre class="demo-code"><code><span class="tok-k">curl</span> -X POST https://codewa-api.onrender.com/api/\
+  sessions/{id}/messages/send-text \
+  -H <span class="tok-s">"X-API-Key: $API_KEY"</span> \
+  -H <span class="tok-s">"Content-Type: application/json"</span> \
+  -d <span class="tok-p">'{
+    "chatId": "919876543210@c.us",
+    "text": "Order #4821 shipped! 🚀"
+  }'</span></code></pre>
+          </div>
+
+          <div class="flow-arrow">→</div>
+
+          <div class="phone">
+            <div class="phone-top">
+              <span>● CodeWA Chat</span>
+              <span class="mono">201 OK</span>
+            </div>
+            <div class="chat-bubble chat-out">
+              Order #4821 shipped! 🚀
+              <span class="chat-time">14:32 ✓✓</span>
+            </div>
+            <div class="chat-bubble chat-in">
+              Thanks! Got the tracking link 👍
+              <span class="chat-time">14:33</span>
+            </div>
+          </div>
+
+          <div class="flow-arrow">→</div>
+
+          <div class="demo-card">
+            <div class="demo-head">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <span>Webhook · HMAC-SHA256</span>
+            </div>
+            <pre class="demo-code"><code>{
+  <span class="tok-k">"event"</span>: <span class="tok-s">"message.received"</span>,
+  <span class="tok-k">"sessionId"</span>: <span class="tok-s">"sales-bot"</span>,
+  <span class="tok-k">"from"</span>: <span class="tok-s">"919876543210@c.us"</span>,
+  <span class="tok-k">"body"</span>: <span class="tok-s">"Thanks! Got the link 👍"</span>,
+  <span class="tok-k">"verified"</span>: <span class="tok-n">true</span>
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="marquee-section">
+      <div class="container marquee-bar">
+        <button id="marqueeToggle" class="icon-btn" style="width:auto;padding:0 12px;font-size:0.78rem;font-weight:600;">⏸ Pause</button>
+        <div class="marquee-track-wrap">
+          <div class="marquee-track" id="marqueeTrack">
+            <span class="marquee-item">Multi-Session REST API</span>
+            <span class="marquee-item">Baileys Low-RAM Engine</span>
+            <span class="marquee-item">Anti-Ban Send Pacing</span>
+            <span class="marquee-item">HMAC Webhooks</span>
+            <span class="marquee-item">12 Ready Plugins</span>
+            <span class="marquee-item">n8n Community Nodes</span>
+            <span class="marquee-item">Neon PostgreSQL Ready</span>
+            <span class="marquee-item">Scoped API Keys</span>
+            <span class="marquee-item">Render 512MB Safe</span>
+            <span class="marquee-item">Cloudflare Pages Docs</span>
+            <!-- duplicate for seamless scroll -->
+            <span class="marquee-item">Multi-Session REST API</span>
+            <span class="marquee-item">Baileys Low-RAM Engine</span>
+            <span class="marquee-item">Anti-Ban Send Pacing</span>
+            <span class="marquee-item">HMAC Webhooks</span>
+            <span class="marquee-item">12 Ready Plugins</span>
+            <span class="marquee-item">n8n Community Nodes</span>
+            <span class="marquee-item">Neon PostgreSQL Ready</span>
+            <span class="marquee-item">Scoped API Keys</span>
+            <span class="marquee-item">Render 512MB Safe</span>
+            <span class="marquee-item">Cloudflare Pages Docs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Capabilities -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 / Capabilities</span>
+          <h2>Everything you need for WhatsApp automation</h2>
+          <p>Production-ready REST endpoints, real-time WebSockets, granular access control, and reliable event delivery out of the box.</p>
+        </div>
+        <div class="grid-4">
+          <div class="glass glass-hover card">
+            <h3>⚡ Core API</h3>
+            <ul class="feat-list">
+              <li>REST API + Swagger (OAS 3.0)</li>
+              <li>Multi-session management</li>
+              <li>QR &amp; pairing code auth</li>
+              <li>Real-time Socket.IO events</li>
+              <li>Built-in React dashboard</li>
+            </ul>
+          </div>
+          <div class="glass glass-hover card">
+            <h3>💬 Messaging</h3>
+            <ul class="feat-list">
+              <li>Text, image, video, audio, docs</li>
+              <li>Stickers, polls, locations</li>
+              <li>Reactions, replies, edits</li>
+              <li>Bulk sends with safe delay</li>
+              <li>Delivery &amp; read receipts</li>
+            </ul>
+          </div>
+          <div class="glass glass-hover card">
+            <h3>🛡️ Anti-Ban &amp; Security</h3>
+            <ul class="feat-list">
+              <li>Daily warmup send pacing</li>
+              <li>Cold-contact daily caps</li>
+              <li>Typing indicator simulation</li>
+              <li>Session &amp; chat-scoped keys</li>
+              <li>HMAC webhook signatures</li>
+            </ul>
+          </div>
+          <div class="glass glass-hover card">
+            <h3>☁️ Free-Tier Cloud</h3>
+            <ul class="feat-list">
+              <li>Render 512 MB RAM tuned</li>
+              <li>Neon Postgres persistent DB</li>
+              <li>Auto-pruning retention policy</li>
+              <li>Zero Docker needed on PC</li>
+              <li>SQLite for fast local dev</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Quick Start -->
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 / Quick Start</span>
+          <h2>Up and running in minutes</h2>
+          <p>Deploy directly from GitHub to Render Free Tier (no Docker required), run locally on Node 22, or call the live API right now.</p>
+        </div>
+
+        <div data-tab-group>
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="curl">Live API (cURL)</button>
+            <button class="tab-btn" data-tab="js">JavaScript / Node</button>
+            <button class="tab-btn" data-tab="python">Python</button>
+            <button class="tab-btn" data-tab="local">Local Dev (Node 22)</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="curl">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>Send a text message</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>curl -X POST https://codewa-api.onrender.com/api/sessions/YOUR_SESSION_ID/messages/send-text \
+  -H "X-API-Key: YOUR_API_MASTER_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"chatId": "919876543210@c.us", "text": "Hello from CodeWA v1.0.0!"}'</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="js">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>send.mjs</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>const res = await fetch(
+  'https://codewa-api.onrender.com/api/sessions/YOUR_SESSION_ID/messages/send-text',
+  {
+    method: 'POST',
+    headers: {
+      'X-API-Key': process.env.CODEWA_API_KEY,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      chatId: '919876543210@c.us',
+      text: 'Hello from CodeWA v1.0.0!',
+    }),
+  },
+);
+console.log(await res.json());</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="python">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>send.py</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>import requests
+
+res = requests.post(
+    "https://codewa-api.onrender.com/api/sessions/YOUR_SESSION_ID/messages/send-text",
+    headers={"X-API-Key": "YOUR_API_MASTER_KEY"},
+    json={
+        "chatId": "919876543210@c.us",
+        "text": "Hello from CodeWA v1.0.0!",
+    },
+)
+print(res.json())</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="local">
+            <div class="code-box">
+              <div class="code-box-head">
+                <span>Bash / PowerShell (Node.js ≥ 22.19)</span>
+                <button class="copy-btn">Copy</button>
+              </div>
+              <pre><code>git clone https://github.com/Shouvikdasprojects/CodeWA.git
+cd CodeWA
+cp .env.minimal .env
+npm ci
+npm run dev   # API: http://localhost:2785 | UI: http://localhost:2886</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Anti-Ban Guardrails -->
+    <section class="section" id="antiban">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 / Built-in Anti-Ban</span>
+          <h2>Safe sending defaults enabled on boot</h2>
+          <p>Unofficial WhatsApp clients always carry some risk. CodeWA enables practical rate, warmup, and behavior guardrails out of the box.</p>
+        </div>
+        <div class="grid-3">
+          <div class="glass glass-hover card">
+            <h3>📈 Warmup Schedule</h3>
+            <p><code>SEND_PACING_ENABLED=true</code> scales your daily message allowance gradually with session age instead of blasting on day one.</p>
+          </div>
+          <div class="glass glass-hover card">
+            <h3>⌨️ Human Typing Sim</h3>
+            <p><code>SIMULATE_TYPING=true</code> displays a realistic typing indicator before sending text messages (capped by <code>SIMULATE_TYPING_MAX_MS</code>).</p>
+          </div>
+          <div class="glass glass-hover card">
+            <h3>🧯 Circuit Breaker &amp; Proxy</h3>
+            <p>Auto-pauses on consecutive send failures, caps cold-contact outreach, and supports per-session residential proxies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Plugins -->
+    <section class="section" id="plugins">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">04 / Plugin Ecosystem</span>
+          <h2>12 drop-in plugins ready to install</h2>
+          <p>Upload any plugin <code>.zip</code> from the CodeWA Dashboard — runs isolated in a Worker Thread sandbox with typed hooks and scoped permissions.</p>
+        </div>
+        <div class="grid-4">
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">ai-responder</span><span class="status-tag beta">beta</span></div><p>OpenAI-compatible auto-reply bot with per-chat rate limits.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">chat-flow</span><span class="status-tag">stable</span></div><p>Interactive numbered menu tree bot with idle timeout reset.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">faq-bot</span><span class="status-tag">stable</span></div><p>Keyword and regex-based automatic FAQ responder.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">after-hours</span><span class="status-tag">stable</span></div><p>Away message replies outside configured business hours.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">chatwoot-adapter</span><span class="status-tag">stable</span></div><p>Two-way sync between WhatsApp and Chatwoot inboxes.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">typebot-connector</span><span class="status-tag">stable</span></div><p>Connect Typebot flows directly to WhatsApp chats.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">voice-transcription</span><span class="status-tag beta">beta</span></div><p>Transcribe voice notes via Whisper/Groq/OpenAI STT.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">supabase-otp-hook</span><span class="status-tag beta">beta</span></div><p>Deliver Supabase Auth phone OTPs over WhatsApp.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">gsheets-logger</span><span class="status-tag">stable</span></div><p>Log WhatsApp message events to Google Sheets.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">http-action</span><span class="status-tag">stable</span></div><p>Trigger REST APIs from WhatsApp chat commands.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">group-translate</span><span class="status-tag">stable</span></div><p>Auto-translate group messages via LibreTranslate.</p></div>
+          <div class="glass glass-hover plugin-card"><div class="plugin-top"><span class="plugin-name">rocketchat-adapter</span><span class="status-tag beta">dev</span></div><p>Relay WhatsApp direct messages to Rocket.Chat.</p></div>
+        </div>
+        <div style="margin-top:22px;">
+          <a href="https://github.com/Shouvikdasprojects/CodeWA-plugins" target="_blank" rel="noopener" class="btn btn-glass">Browse CodeWA-plugins →</a>
+          <a href="https://github.com/Shouvikdasprojects/CodeWA-n8n" target="_blank" rel="noopener" class="btn btn-glass" style="margin-left:8px;">Browse CodeWA-n8n →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">05 / FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="glass faq-item">
+            <button class="faq-q">Is CodeWA free to self-host? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><p>Yes! CodeWA is MIT-licensed and optimized to run free on Render Free Tier (512 MB RAM with Baileys) + Neon Free PostgreSQL + UptimeRobot.</p></div>
+          </div>
+          <div class="glass faq-item">
+            <button class="faq-q">Do I need Docker on my PC? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><p>No! Render builds directly from GitHub using native Node.js 22 (<code>render.yaml</code>). Cloudflare Pages hosts this website directly from GitHub with zero build tools.</p></div>
+          </div>
+          <div class="glass faq-item">
+            <button class="faq-q">Why does CodeWA use Baileys instead of Chromium? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><p>Headless Chromium uses 300 MB–3+ GiB of RAM per session and crashes free-tier servers. Baileys speaks the WhatsApp WebSocket protocol directly in ~30–80 MB per session.</p></div>
+          </div>
+          <div class="glass faq-item">
+            <button class="faq-q">Is CodeWA affiliated with Meta or WhatsApp? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><p>No. CodeWA is an independent community-maintained unofficial gateway. Always use a dedicated/alternative phone number and enable anti-ban send pacing.</p></div>
+          </div>
+          <div class="glass faq-item">
+            <button class="faq-q">How does Render stay awake 24/7 on the Free Tier? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><p>Point a free UptimeRobot HTTP monitor at <code>https://codewa-api.onrender.com/api/health</code> every 5 minutes so the service never spins down.</p></div>
+          </div>
+          <div class="glass faq-item">
+            <button class="faq-q">Can I connect n8n or AI agents? <span class="faq-icon">+</span></button>
+            <div class="faq-a"><p>Yes! Use the <strong>CodeWA-n8n</strong> community nodes (<code>@shouvikdasprojects/n8n-nodes-codewa</code>) or install the <code>ai-responder</code> / <code>typebot-connector</code> plugins.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand" style="margin-bottom:12px;">
+            <img src="./assets/codewa_logo.png" alt="CodeWA" />
+            <span class="brand-text">CodeWA</span>
+          </a>
+          <p style="color:var(--text-muted);font-size:0.92rem;max-width:360px;margin:0;">
+            Modern self-hosted WhatsApp API Gateway built for speed, low RAM, and reliable automation.
+          </p>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="./docs.html">Documentation</a></li>
+            <li><a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">API Reference (Swagger)</a></li>
+            <li><a href="https://codewa-api.onrender.com" target="_blank" rel="noopener">Live Dashboard</a></li>
+            <li><a href="https://codewa-api.onrender.com/api/health" target="_blank" rel="noopener">API Health Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Repositories</h4>
+          <ul>
+            <li><a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener">CodeWA Core</a></li>
+            <li><a href="https://github.com/Shouvikdasprojects/CodeWA-plugins" target="_blank" rel="noopener">CodeWA Plugins</a></li>
+            <li><a href="https://github.com/Shouvikdasprojects/CodeWA-n8n" target="_blank" rel="noopener">CodeWA n8n Nodes</a></li>
+            <li><a href="mailto:shouvikdaswork@gmail.com">Contact Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Made with ❤️ by Shouvik Das · CodeWA (based on OpenWA, MIT License © 2026)</span>
+        <span>Not affiliated with WhatsApp or Meta.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
