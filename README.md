@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.0-06b6d4.svg" alt="Version"/>
+  <img src="https://img.shields.io/badge/version-1.0.1-06b6d4.svg" alt="Version"/>
   <img src="https://img.shields.io/badge/hosting-Cloudflare%20Pages-f38020.svg" alt="Cloudflare Pages"/>
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License"/>
 </p>
@@ -41,6 +41,12 @@
    - **Build command:** *(leave empty)*
    - **Build output directory:** `/`
 4. Click **Save and Deploy** — live globally in ~15 seconds on [https://codewa-website.pages.dev](https://codewa-website.pages.dev/)!
+
+## Contributors
+
+<a href="https://github.com/Shouvikdasprojects/CodeWA-website/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Shouvikdasprojects/CodeWA-website" alt="CodeWA Website Contributors" />
+</a>
 
 ---
 

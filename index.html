@@ -48,7 +48,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-badges">
-          <a href="#quickstart" class="pill"><span class="dot pulse"></span> v1.0.0 Released · Deploy Free</a>
+          <a href="#quickstart" class="pill"><span class="dot pulse"></span> v1.0.1 Released · Deploy Free</a>
           <span class="pill" id="liveApiStatus"><span class="dot pulse"></span> Checking API…</span>
         </div>
 
@@ -238,7 +238,7 @@
               <pre><code>curl -X POST https://codewa-api.onrender.com/api/sessions/YOUR_SESSION_ID/messages/send-text \
   -H "X-API-Key: YOUR_API_MASTER_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"chatId": "919876543210@c.us", "text": "Hello from CodeWA v1.0.0!"}'</code></pre>
+  -d '{"chatId": "919876543210@c.us", "text": "Hello from CodeWA v1.0.1!"}'</code></pre>
             </div>
           </div>
 
@@ -258,7 +258,7 @@
     },
     body: JSON.stringify({
       chatId: '919876543210@c.us',
-      text: 'Hello from CodeWA v1.0.0!',
+      text: 'Hello from CodeWA v1.0.1!',
     }),
   },
 );
@@ -279,7 +279,7 @@ res = requests.post(
     headers={"X-API-Key": "YOUR_API_MASTER_KEY"},
     json={
         "chatId": "919876543210@c.us",
-        "text": "Hello from CodeWA v1.0.0!",
+        "text": "Hello from CodeWA v1.0.1!",
     },
 )
 print(res.json())</code></pre>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentation — CodeWA v1.0.0</title>
-  <meta name="description" content="Official documentation for CodeWA v1.0.0 — Render Free Tier deployment, Neon PostgreSQL, anti-ban pacing, REST API, Webhooks, Plugins, and n8n integration." />
+  <title>Documentation — CodeWA v1.0.1</title>
+  <meta name="description" content="Official documentation for CodeWA v1.0.1 — Render Free Tier deployment, Neon PostgreSQL, anti-ban pacing, REST API, Webhooks, Plugins, and n8n integration." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
       <a href="./index.html" class="brand">
         <img src="./assets/codewa_logo.png" alt="CodeWA" />
         <span class="brand-text">CodeWA</span>
-        <span class="pill" style="padding:2px 9px;font-size:0.7rem;">Docs v1.0.0</span>
+        <span class="pill" style="padding:2px 9px;font-size:0.7rem;">Docs v1.0.1</span>
       </a>
       <nav class="nav-links">
         <a href="./index.html">Home</a>
@@ -71,7 +71,7 @@
     <main class="docs-content">
       <section class="glass doc-section" id="intro">
         <span class="eyebrow">Introduction</span>
-        <h2>Welcome to CodeWA v1.0.0</h2>
+        <h2>Welcome to CodeWA v1.0.1</h2>
         <p>CodeWA is a modern, self-hosted WhatsApp API Gateway built on NestJS 11, React 19, TypeORM, and the low-RAM Baileys WebSocket engine. It provides a single unified dashboard and REST API on one port.</p>
         <div class="callout">
           <strong>Live Demo / Deployment:</strong> <code>https://codewa-api.onrender.com</code> · Swagger UI: <code>/api/docs</code> · Health Check: <code>/api/health</code>
@@ -86,7 +86,7 @@
           <li><strong>Engine:</strong> <code>ENGINE_TYPE=baileys</code> (~30–80 MB RAM/session; avoids Chromium OOM crashes).</li>
           <li><strong>Memory Cap:</strong> <code>NODE_OPTIONS=--max-old-space-size=384</code> leaves safe headroom for the OS and buffers.</li>
           <li><strong>DB Pruning:</strong> <code>MESSAGE_RETENTION_DAYS=14</code> keeps Neon's 0.5 GB free tier healthy automatically.</li>
-          <li><strong>Build Command:</strong> <code>PUPPETEER_SKIP_DOWNLOAD=true npm ci --include=dev &amp;&amp; npm --prefix dashboard ci --include=dev &amp;&amp; npm run build:all</code></li>
+          <li><strong>Build Command:</strong> <code>PUPPETEER_SKIP_DOWNLOAD=true npm ci --include=dev &amp;&amp; npm --prefix dashboard ci --include=dev &amp;&amp; node scripts/patch-baileys-pairing.js &amp;&amp; node scripts/patch-baileys-status-ack.js &amp;&amp; node scripts/patch-baileys-event-buffer.js &amp;&amp; node scripts/patch-baileys-sync-actions.js &amp;&amp; node scripts/patch-baileys-own-catalog.js &amp;&amp; npm run build:all</code></li>
         </ul>
       </section>
 
@@ -180,13 +180,20 @@
           <li><strong><code>nest: not found</code> on Render:</strong> Make sure build command uses <code>--include=dev</code> on both root and <code>dashboard</code>.</li>
           <li><strong><code>password authentication failed</code>:</strong> Check Neon username spelling (<code>neondb_owner</code>) and remove <code>-pooler</code> from host.</li>
           <li><strong>Slow first load after idle:</strong> Free Render spins down without UptimeRobot pings.</li>
+          <li><strong>"Couldn't link. Try again later" on Render:</strong> Shared cloud datacenter IPs are sometimes rejected by WhatsApp during device linking. Add a per-session HTTP/SOCKS5 <strong>residential proxy</strong> in <strong>Sessions → Proxy</strong> (or test on a residential IP / wait 1–2 hours if rate-limited).</li>
+          <li><strong>"Could not delete session":</strong> Click <strong>Stop</strong> first, wait 2–3 seconds for teardown to settle, then click <strong>Delete</strong>.</li>
         </ul>
       </section>
 
       <section class="glass doc-section" id="contributing">
         <span class="eyebrow">Community</span>
         <h2>Contributing &amp; License</h2>
-        <p>Contributions, bug reports, and feature requests are welcome at <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener" style="color:var(--cyan-bright);">github.com/Shouvikdasprojects/CodeWA</a> or via email at <strong>shouvikdaswork@gmail.com</strong>.</p>
+        <p>Contributions, bug reports, and feature requests are welcome across all repositories — contact <strong>shouvikdaswork@gmail.com</strong> for security or conduct reports.</p>
+        <ul>
+          <li><strong>Gateway:</strong> <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener" style="color:var(--cyan-bright);">CodeWA</a> (<a href="https://github.com/Shouvikdasprojects/CodeWA/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" style="color:var(--cyan-bright);">Contributing</a> · <a href="https://github.com/Shouvikdasprojects/CodeWA/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener" style="color:var(--cyan-bright);">Code of Conduct</a> · <a href="https://github.com/Shouvikdasprojects/CodeWA/blob/main/SECURITY.md" target="_blank" rel="noopener" style="color:var(--cyan-bright);">Security</a>)</li>
+          <li><strong>Plugins:</strong> <a href="https://github.com/Shouvikdasprojects/CodeWA-plugins" target="_blank" rel="noopener" style="color:var(--cyan-bright);">CodeWA-plugins</a> (<a href="https://github.com/Shouvikdasprojects/CodeWA-plugins/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" style="color:var(--cyan-bright);">Contributing</a> · <a href="https://github.com/Shouvikdasprojects/CodeWA-plugins/blob/main/SECURITY.md" target="_blank" rel="noopener" style="color:var(--cyan-bright);">Security</a>)</li>
+          <li><strong>n8n Nodes:</strong> <a href="https://github.com/Shouvikdasprojects/CodeWA-n8n" target="_blank" rel="noopener" style="color:var(--cyan-bright);">CodeWA-n8n</a> (<a href="https://github.com/Shouvikdasprojects/CodeWA-n8n/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" style="color:var(--cyan-bright);">Contributing</a> · <a href="https://github.com/Shouvikdasprojects/CodeWA-n8n/blob/main/SECURITY.md" target="_blank" rel="noopener" style="color:var(--cyan-bright);">Security</a>)</li>
+        </ul>
         <p>Licensed under the <strong>MIT License</strong> — Copyright © <span class="js-year">2026</span> Shouvik Das (CodeWA).</p>
       </section>
     </main>

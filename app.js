@@ -86,7 +86,7 @@
     fetch('https://codewa-api.onrender.com/api/health', { mode: 'cors' })
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(() => {
-        statusEl.innerHTML = '<span class="dot pulse"></span> API Online · v1.0.0';
+        statusEl.innerHTML = '<span class="dot pulse"></span> API Online · v1.0.1';
       })
       .catch(() => {
         statusEl.innerHTML = '<span class="dot offline"></span> API Ready (Waking up)';
