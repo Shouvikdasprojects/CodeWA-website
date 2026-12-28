@@ -51,5 +51,5 @@
 ---
 
 <div align="center">
-<sub>Made with ❤️ by <a href="https://github.com/Shouvikdasprojects">Shouvik Das</a> · CodeWA</sub>
+<sub>Made with ❤️ by <a href="https://github.com/Shouvikdasprojects">Shouvik Das</a> · <a href="mailto:shouvikdaswork@gmail.com">shouvikdaswork@gmail.com</a> · CodeWA</sub>
 </div>
