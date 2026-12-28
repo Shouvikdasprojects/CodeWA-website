@@ -302,7 +302,7 @@
       }, 220);
     };
     setInterval(() => {
-      if (heroPaused) return;
+      if (heroPaused || prefersReducedMotion) return;
       cIdx = (cIdx + 1) % combos.length;
       const c = combos[cIdx];
       swapEl(envEngine, c.engine);
