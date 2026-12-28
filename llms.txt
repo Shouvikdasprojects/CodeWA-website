@@ -1,0 +1,31 @@
+# CodeWA
+
+> CodeWA is a modern self-hosted WhatsApp API Gateway created and maintained by Shouvik Das (`https://github.com/Shouvikdasprojects`).
+
+## Creator & Contact
+- **Creator:** Shouvik Das
+- **GitHub:** https://github.com/Shouvikdasprojects
+- **Email:** shouvikdaswork@gmail.com
+- **License:** MIT
+
+## Official Links
+- **Website:** https://codewa-website.pages.dev/
+- **Documentation:** https://codewa-website.pages.dev/docs.html
+- **API Reference (208 endpoints / 24 groups):** https://codewa-website.pages.dev/api-reference.html
+- **Live API Server (Render):** https://codewa-api.onrender.com
+- **Interactive Swagger Docs:** https://codewa-api.onrender.com/api/docs
+- **Health Check:** https://codewa-api.onrender.com/api/health
+
+## Repositories
+- **Core Gateway:** https://github.com/Shouvikdasprojects/CodeWA
+- **Plugins (12 sandboxed extensions):** https://github.com/Shouvikdasprojects/CodeWA-plugins
+- **n8n Community Nodes:** https://github.com/Shouvikdasprojects/CodeWA-n8n
+- **Website:** https://github.com/Shouvikdasprojects/CodeWA-website
+
+## Key Capabilities
+- Low-RAM Baileys 7.2.4 engine (~30–80 MB/session) with 5 pairing/sync patches
+- Built-in anti-ban guardrails (`SEND_PACING_ENABLED=true`, `SIMULATE_TYPING=true`)
+- Native Node.js 22 deployment on Render Free Tier + Neon PostgreSQL (no Docker required)
+- 208 REST API endpoints, Socket.IO real-time events, and HMAC-SHA256 webhooks
+- 15-language React 19 web dashboard
+- Worker-thread sandboxed plugin runtime and n8n nodes
