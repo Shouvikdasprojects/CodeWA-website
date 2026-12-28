@@ -121,13 +121,17 @@
     mobileDrawer?.classList.remove('open');
     mobileDrawer?.setAttribute('aria-hidden', 'true');
     menuToggle?.setAttribute('aria-expanded', 'false');
-    if (menuToggle) menuToggle.textContent = '☰';
+    if (menuToggle) {
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-label', 'Open menu');
+    }
   }
   menuToggle?.addEventListener('click', () => {
     const isOpen = mobileDrawer?.classList.toggle('open');
     mobileDrawer?.setAttribute('aria-hidden', String(!isOpen));
     menuToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
     menuToggle.textContent = isOpen ? '✕' : '☰';
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
   });
   mobileDrawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
   window.addEventListener('resize', () => { if (window.innerWidth > 980) closeDrawer(); });
@@ -173,6 +177,8 @@
   });
 
   // 12. Live Hero Chat + Webhook Synchronized Animation Loop
+  let heroPaused = false;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const waChatBody = document.getElementById('waChatBody');
   const reqCard = document.getElementById('reqCard');
   const whCard = document.getElementById('whCard');
@@ -197,6 +203,7 @@
     const flash = (el, on) => el && el.classList.toggle('active-flash', on);
 
     const runStep = () => {
+      if (heroPaused || prefersReducedMotion) return;
       const s = scenarios[idx % scenarios.length];
       idx++;
 
@@ -268,7 +275,6 @@
       heroEl.style.setProperty('--my', y);
     }, { passive: true });
   }
-  let heroPaused = false;
   motionBtn?.addEventListener('click', () => {
     heroPaused = !heroPaused;
     document.body.classList.toggle('motion-paused', heroPaused);
@@ -320,7 +326,7 @@
     revealTargets.forEach(el => io.observe(el));
   }
 
-  // 14. Auto-update copyright year
+  // 16. Auto-update copyright year
   const currentYear = String(new Date().getFullYear());
   document.querySelectorAll('.js-year').forEach(el => {
     el.textContent = currentYear;
