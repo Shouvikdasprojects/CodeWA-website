@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference — CodeWA v1.0.1</title>
+  <meta name="description" content="Complete REST API Reference for CodeWA v1.0.1 — 208 endpoints across 24 resource groups for WhatsApp automation." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="aurora-bg">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="grid-overlay"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/codewa_logo.png" alt="CodeWA" />
+        <span class="brand-text">CodeWA</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="./index.html">Home</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./api-reference.html" class="active">API Reference</a>
+        <a href="https://github.com/Shouvikdasprojects/CodeWA-plugins" target="_blank" rel="noopener">Plugins</a>
+        <a href="https://github.com/Shouvikdasprojects/CodeWA-n8n" target="_blank" rel="noopener">n8n</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☀️</button>
+        <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener" class="btn btn-glass btn-sm hide-sm">Swagger UI</a>
+        <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm hide-sm">Dashboard →</a>
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="./index.html">Home</a>
+      <a href="./docs.html">Documentation</a>
+      <a href="./api-reference.html">API Reference (208)</a>
+      <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">Live Swagger UI →</a>
+      <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:8px;justify-content:center;">Open Dashboard →</a>
+    </div>
+  </div>
+
+  <main class="container" style="padding:48px 0 80px;">
+    <div class="section-head" style="text-align:left;max-width:780px;margin-bottom:28px;">
+      <div class="hero-badges" style="justify-content:flex-start;margin-bottom:14px;">
+        <span class="pill"><span class="dot pulse"></span> 208 Endpoints · 24 Groups</span>
+        <span class="pill">OpenAPI · CodeWA v1.0.1</span>
+      </div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem);margin:0 0 12px;">CodeWA <span class="grad-text">API Reference</span></h1>
+      <p style="color:var(--text-soft);margin:0;">
+        Explore every REST endpoint grouped by resource. Authenticate with <code>X-API-Key: &lt;your-key&gt;</code> against <code>https://codewa-api.onrender.com</code>, or open interactive <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener" style="color:var(--cyan-bright);">Swagger UI →</a>
+      </p>
+    </div>
+
+    <div class="api-toolbar glass">
+      <input type="search" id="apiSearch" class="docs-search" style="margin:0;" placeholder="Search 208 endpoints (e.g. send-text, webhook, qr, pairing)…  (Ctrl+K)" />
+      <div class="api-toolbar-actions">
+        <button class="btn btn-glass btn-sm" id="expandAllApi">Expand all</button>
+        <button class="btn btn-glass btn-sm" id="collapseAllApi">Collapse all</button>
+      </div>
+    </div>
+
+    <div class="api-pills-grid">
+      <a href="#tag-messages" class="api-pill">Messages <span>29</span></a>
+          <a href="#tag-sessions" class="api-pill">Sessions <span>28</span></a>
+          <a href="#tag-groups" class="api-pill">Groups <span>22</span></a>
+          <a href="#tag-plugins" class="api-pill">Plugins <span>14</span></a>
+          <a href="#tag-infrastructure" class="api-pill">Infrastructure <span>13</span></a>
+          <a href="#tag-contacts" class="api-pill">Contacts <span>12</span></a>
+          <a href="#tag-integration" class="api-pill">Integration Fabric <span>12</span></a>
+          <a href="#tag-auth" class="api-pill">Authentication &amp; API Keys <span>10</span></a>
+          <a href="#tag-channels" class="api-pill">Channels <span>10</span></a>
+          <a href="#tag-webhooks" class="api-pill">Webhooks <span>9</span></a>
+          <a href="#tag-labels" class="api-pill">Labels <span>8</span></a>
+          <a href="#tag-status" class="api-pill">Status / Stories <span>8</span></a>
+          <a href="#tag-automation" class="api-pill">Automation Rules <span>5</span></a>
+          <a href="#tag-templates" class="api-pill">Templates <span>5</span></a>
+          <a href="#tag-profile" class="api-pill">Profile <span>4</span></a>
+          <a href="#tag-catalog" class="api-pill">Catalog &amp; Products <span>4</span></a>
+          <a href="#tag-health" class="api-pill">Health Checks <span>3</span></a>
+          <a href="#tag-statistics" class="api-pill">Statistics <span>3</span></a>
+          <a href="#tag-media" class="api-pill">Media Conversion <span>3</span></a>
+          <a href="#tag-calls" class="api-pill">Calls <span>2</span></a>
+          <a href="#tag-audit" class="api-pill">Audit Logs <span>1</span></a>
+          <a href="#tag-settings" class="api-pill">Settings <span>1</span></a>
+          <a href="#tag-metrics" class="api-pill">Prometheus Metrics <span>1</span></a>
+          <a href="#tag-search" class="api-pill">Message Search <span>1</span></a>
+    </div>
+
+    <div class="api-groups-stack" id="apiGroupsStack">
+      
+    <details class="glass api-group" id="tag-messages" data-tag="messages" open>
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Messages</span>
+          <span class="api-group-slug mono">#messages</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">29 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="messages messages get /api/sessions/{sessionid}/messages get message history for a session">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages</code>
+        <span class="op-summary">Get message history for a session</span>
+      </div>
+      <div class="api-op" data-search="messages messages get /api/sessions/{sessionid}/messages/{chatid}/{messageid}/media download a message’s stored media">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/{chatId}/{messageId}/media</code>
+        <span class="op-summary">Download a message’s stored media</span>
+      </div>
+      <div class="api-op" data-search="messages messages get /api/sessions/{sessionid}/messages/{chatid}/{messageid}/reactions get reactions for a specific message">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/{chatId}/{messageId}/reactions</code>
+        <span class="op-summary">Get reactions for a specific message</span>
+      </div>
+      <div class="api-op" data-search="messages messages get /api/sessions/{sessionid}/messages/{chatid}/{messageid}/receipts get delivery and read receipts for a specific message">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/{chatId}/{messageId}/receipts</code>
+        <span class="op-summary">Get delivery and read receipts for a specific message</span>
+      </div>
+      <div class="api-op" data-search="messages messages get /api/sessions/{sessionid}/messages/{chatid}/history fetch chat history live from whatsapp">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/{chatId}/history</code>
+        <span class="op-summary">Fetch chat history live from WhatsApp</span>
+      </div>
+      <div class="api-op" data-search="messages messages get /api/sessions/{sessionid}/messages/batch/{batchid} get batch processing status">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/batch/{batchId}</code>
+        <span class="op-summary">Get batch processing status</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/batch/{batchid}/cancel cancel a running batch">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/batch/{batchId}/cancel</code>
+        <span class="op-summary">Cancel a running batch</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/click-button click a button on a whatsapp business prompt (baileys only)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/click-button</code>
+        <span class="op-summary">Click a button on a WhatsApp Business prompt (Baileys only)</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/delete delete a message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/delete</code>
+        <span class="op-summary">Delete a message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/edit edit the text of a message sent by this account">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/edit</code>
+        <span class="op-summary">Edit the text of a message sent by this account</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/forward forward a message to another chat">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/forward</code>
+        <span class="op-summary">Forward a message to another chat</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/pin pin a message in its chat">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/pin</code>
+        <span class="op-summary">Pin a message in its chat</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/react add or remove a reaction to a message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/react</code>
+        <span class="op-summary">Add or remove a reaction to a message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/reply reply to a message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/reply</code>
+        <span class="op-summary">Reply to a message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-album send photos as one album">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-album</code>
+        <span class="op-summary">Send photos as one album</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-audio send an audio/voice message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-audio</code>
+        <span class="op-summary">Send an audio/voice message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-bulk send messages to multiple recipients (async batch processing)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-bulk</code>
+        <span class="op-summary">Send messages to multiple recipients (async batch processing)</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-contact send a contact card message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-contact</code>
+        <span class="op-summary">Send a contact card message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-document send a document/file">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-document</code>
+        <span class="op-summary">Send a document/file</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-image send an image message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-image</code>
+        <span class="op-summary">Send an image message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-location send a location message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-location</code>
+        <span class="op-summary">Send a location message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-poll send a native whatsapp poll">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-poll</code>
+        <span class="op-summary">Send a native WhatsApp poll</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-sticker send a sticker message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-sticker</code>
+        <span class="op-summary">Send a sticker message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-template render a stored text template and send it as a text message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-template</code>
+        <span class="op-summary">Render a stored text template and send it as a text message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-text send a text message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-text</code>
+        <span class="op-summary">Send a text message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/send-video send a video message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-video</code>
+        <span class="op-summary">Send a video message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/star star or unstar a message">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/star</code>
+        <span class="op-summary">Star or unstar a message</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/unpin remove a message’s pin">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/unpin</code>
+        <span class="op-summary">Remove a message’s pin</span>
+      </div>
+      <div class="api-op" data-search="messages messages post /api/sessions/{sessionid}/messages/vote-poll cast a vote on a poll">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/vote-poll</code>
+        <span class="op-summary">Cast a vote on a poll</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-sessions" data-tag="sessions" open>
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Sessions</span>
+          <span class="api-group-slug mono">#sessions</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">28 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="sessions sessions get /api/sessions list all sessions">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions</code>
+        <span class="op-summary">List all sessions</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions create a new whatsapp session">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions</code>
+        <span class="op-summary">Create a new WhatsApp session</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions delete /api/sessions/{sessionid} delete a session">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}</code>
+        <span class="op-summary">Delete a session</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions get /api/sessions/{sessionid} get session by id">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}</code>
+        <span class="op-summary">Get session by ID</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions get /api/sessions/{sessionid}/chats get active chats for a session">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats</code>
+        <span class="op-summary">Get active chats for a session</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions delete /api/sessions/{sessionid}/chats/{chatid}/messages delete every message in a chat, keeping the chat itself">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats/{chatId}/messages</code>
+        <span class="op-summary">Delete every message in a chat, keeping the chat itself</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/chats/archive archive or unarchive a chat">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats/archive</code>
+        <span class="op-summary">Archive or unarchive a chat</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/chats/delete delete a chat from the chat list (e.g. a group you have left)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats/delete</code>
+        <span class="op-summary">Delete a chat from the chat list (e.g. a group you have left)</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/chats/mute mute or unmute a chat">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats/mute</code>
+        <span class="op-summary">Mute or unmute a chat</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/chats/pin pin or unpin a chat at the top of the chat list">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats/pin</code>
+        <span class="op-summary">Pin or unpin a chat at the top of the chat list</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/chats/read mark a chat as read/seen">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats/read</code>
+        <span class="op-summary">Mark a chat as read/seen</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/chats/typing send a typing/recording presence indicator to a chat (or clear it with 'paused')">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats/typing</code>
+        <span class="op-summary">Send a typing/recording presence indicator to a chat (or clear it with 'paused')</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/chats/unread mark a chat as unread">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/chats/unread</code>
+        <span class="op-summary">Mark a chat as unread</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions get /api/sessions/{sessionid}/config get the tunable configuration for a session">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/config</code>
+        <span class="op-summary">Get the tunable configuration for a session</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions patch /api/sessions/{sessionid}/config update the tunable configuration for a session">
+        <span class="method method-patch">PATCH</span>
+        <code class="op-path">/api/sessions/{sessionId}/config</code>
+        <span class="op-summary">Update the tunable configuration for a session</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/force-kill force-kill a stuck session (sigkill its wedged engine, then tear it down)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/force-kill</code>
+        <span class="op-summary">Force-kill a stuck session (SIGKILL its wedged engine, then tear it down)</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions get /api/sessions/{sessionid}/groups get all groups for a session">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups</code>
+        <span class="op-summary">Get all groups for a session</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/logout log out of whatsapp (unlinks this device) and stop the session">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/logout</code>
+        <span class="op-summary">Log out of WhatsApp (unlinks this device) and stop the session</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/pairing-code request an 8-char pairing code to link via phone number (alternative to qr)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/pairing-code</code>
+        <span class="op-summary">Request an 8-char pairing code to link via phone number (alternative to QR)</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions put /api/sessions/{sessionid}/presence set the account's own global presence (appear online or offline)">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/presence</code>
+        <span class="op-summary">Set the account's own global presence (appear online or offline)</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions get /api/sessions/{sessionid}/presence/{chatid} read a chat's last reported presence">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/presence/{chatId}</code>
+        <span class="op-summary">Read a chat's last reported presence</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/presence/subscribe subscribe to a chat's presence">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/presence/subscribe</code>
+        <span class="op-summary">Subscribe to a chat's presence</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions get /api/sessions/{sessionid}/proxy get the per-session egress proxy configuration (credentials masked)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/proxy</code>
+        <span class="op-summary">Get the per-session egress proxy configuration (credentials masked)</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions patch /api/sessions/{sessionid}/proxy update the per-session egress proxy configuration">
+        <span class="method method-patch">PATCH</span>
+        <code class="op-path">/api/sessions/{sessionId}/proxy</code>
+        <span class="op-summary">Update the per-session egress proxy configuration</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions get /api/sessions/{sessionid}/qr get qr code for session authentication">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/qr</code>
+        <span class="op-summary">Get QR code for session authentication</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/start start a session and initialize whatsapp connection">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/start</code>
+        <span class="op-summary">Start a session and initialize WhatsApp connection</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions post /api/sessions/{sessionid}/stop stop a session and disconnect whatsapp">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/stop</code>
+        <span class="op-summary">Stop a session and disconnect WhatsApp</span>
+      </div>
+      <div class="api-op" data-search="sessions sessions get /api/sessions/stats/overview get session statistics for multi-session monitoring">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/stats/overview</code>
+        <span class="op-summary">Get session statistics for multi-session monitoring</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-groups" data-tag="groups" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Groups</span>
+          <span class="api-group-slug mono">#groups</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">22 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups create a new group">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups</code>
+        <span class="op-summary">Create a new group</span>
+      </div>
+      <div class="api-op" data-search="groups groups get /api/sessions/{sessionid}/groups/{groupid} get detailed group info">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}</code>
+        <span class="op-summary">Get detailed group info</span>
+      </div>
+      <div class="api-op" data-search="groups groups put /api/sessions/{sessionid}/groups/{groupid}/description change group description">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/description</code>
+        <span class="op-summary">Change group description</span>
+      </div>
+      <div class="api-op" data-search="groups groups get /api/sessions/{sessionid}/groups/{groupid}/invite-code get group invite code/link">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/invite-code</code>
+        <span class="op-summary">Get group invite code/link</span>
+      </div>
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups/{groupid}/invite-code/revoke revoke group invite code and generate new one">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/invite-code/revoke</code>
+        <span class="op-summary">Revoke group invite code and generate new one</span>
+      </div>
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups/{groupid}/leave leave a group">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/leave</code>
+        <span class="op-summary">Leave a group</span>
+      </div>
+      <div class="api-op" data-search="groups groups put /api/sessions/{sessionid}/groups/{groupid}/member-label set this account's member label in a group">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/member-label</code>
+        <span class="op-summary">Set this account's member label in a group</span>
+      </div>
+      <div class="api-op" data-search="groups groups get /api/sessions/{sessionid}/groups/{groupid}/membership-requests list pending join requests for a group">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/membership-requests</code>
+        <span class="op-summary">List pending join requests for a group</span>
+      </div>
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups/{groupid}/membership-requests/approve approve pending join requests">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/membership-requests/approve</code>
+        <span class="op-summary">Approve pending join requests</span>
+      </div>
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups/{groupid}/membership-requests/reject reject pending join requests">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/membership-requests/reject</code>
+        <span class="op-summary">Reject pending join requests</span>
+      </div>
+      <div class="api-op" data-search="groups groups delete /api/sessions/{sessionid}/groups/{groupid}/participants remove participants from a group">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/participants</code>
+        <span class="op-summary">Remove participants from a group</span>
+      </div>
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups/{groupid}/participants add participants to a group">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/participants</code>
+        <span class="op-summary">Add participants to a group</span>
+      </div>
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups/{groupid}/participants/demote demote participants from admin">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/participants/demote</code>
+        <span class="op-summary">Demote participants from admin</span>
+      </div>
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups/{groupid}/participants/promote promote participants to admin">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/participants/promote</code>
+        <span class="op-summary">Promote participants to admin</span>
+      </div>
+      <div class="api-op" data-search="groups groups delete /api/sessions/{sessionid}/groups/{groupid}/picture remove the group's picture">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/picture</code>
+        <span class="op-summary">Remove the group's picture</span>
+      </div>
+      <div class="api-op" data-search="groups groups get /api/sessions/{sessionid}/groups/{groupid}/picture get the group's picture url">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/picture</code>
+        <span class="op-summary">Get the group's picture URL</span>
+      </div>
+      <div class="api-op" data-search="groups groups put /api/sessions/{sessionid}/groups/{groupid}/picture set the group's picture">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/picture</code>
+        <span class="op-summary">Set the group's picture</span>
+      </div>
+      <div class="api-op" data-search="groups groups get /api/sessions/{sessionid}/groups/{groupid}/settings get group settings (announce / locked / ephemeral timer / member-add mode)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/settings</code>
+        <span class="op-summary">Get group settings (announce / locked / ephemeral timer / member-add mode)</span>
+      </div>
+      <div class="api-op" data-search="groups groups put /api/sessions/{sessionid}/groups/{groupid}/settings update group settings (announce / locked / ephemeral timer / member-add mode)">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/settings</code>
+        <span class="op-summary">Update group settings (announce / locked / ephemeral timer / member-add mode)</span>
+      </div>
+      <div class="api-op" data-search="groups groups put /api/sessions/{sessionid}/groups/{groupid}/subject change group name/subject">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/{groupId}/subject</code>
+        <span class="op-summary">Change group name/subject</span>
+      </div>
+      <div class="api-op" data-search="groups groups post /api/sessions/{sessionid}/groups/join join a group via invite code">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/join</code>
+        <span class="op-summary">Join a group via invite code</span>
+      </div>
+      <div class="api-op" data-search="groups groups get /api/sessions/{sessionid}/groups/join-info preview a group from its invite code, without joining">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/groups/join-info</code>
+        <span class="op-summary">Preview a group from its invite code, without joining</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-plugins" data-tag="plugins" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Plugins</span>
+          <span class="api-group-slug mono">#plugins</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">14 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="plugins plugins get /api/plugins list all plugins">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/plugins</code>
+        <span class="op-summary">List all plugins</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins delete /api/plugins/{id} uninstall a plugin (removes its files; built-ins are protected)">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/plugins/{id}</code>
+        <span class="op-summary">Uninstall a plugin (removes its files; built-ins are protected)</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins get /api/plugins/{id} get plugin by id">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/plugins/{id}</code>
+        <span class="op-summary">Get plugin by ID</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins put /api/plugins/{id}/config update plugin configuration">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/plugins/{id}/config</code>
+        <span class="op-summary">Update plugin configuration</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins get /api/plugins/{id}/config-ui serve a plugin's sandboxed config-ui entry html (for an iframe srcdoc)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/plugins/{id}/config-ui</code>
+        <span class="op-summary">Serve a plugin's sandboxed config-UI entry HTML (for an iframe srcdoc)</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins put /api/plugins/{id}/config/{sessionid} set a plugin config override for a specific session (empty = clear it)">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/plugins/{id}/config/{sessionId}</code>
+        <span class="op-summary">Set a plugin config override for a specific session (empty = clear it)</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins post /api/plugins/{id}/disable disable a plugin">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/plugins/{id}/disable</code>
+        <span class="op-summary">Disable a plugin</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins post /api/plugins/{id}/enable enable a plugin">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/plugins/{id}/enable</code>
+        <span class="op-summary">Enable a plugin</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins get /api/plugins/{id}/health check plugin health">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/plugins/{id}/health</code>
+        <span class="op-summary">Check plugin health</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins put /api/plugins/{id}/sessions set which sessions a session-scoped plugin is activated for (['*'] = all)">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/plugins/{id}/sessions</code>
+        <span class="op-summary">Set which sessions a session-scoped plugin is activated for (['*'] = all)</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins post /api/plugins/{id}/update update an installed plugin in place from a url (preserves config + enabled state)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/plugins/{id}/update</code>
+        <span class="op-summary">Update an installed plugin in place from a URL (preserves config + enabled state)</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins get /api/plugins/catalog list the remote plugin catalog, annotated with install state">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/plugins/catalog</code>
+        <span class="op-summary">List the remote plugin catalog, annotated with install state</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins post /api/plugins/install install a plugin from an uploaded .zip package">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/plugins/install</code>
+        <span class="op-summary">Install a plugin from an uploaded .zip package</span>
+      </div>
+      <div class="api-op" data-search="plugins plugins post /api/plugins/install-url install a plugin by downloading its .zip from a url (ssrf-guarded)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/plugins/install-url</code>
+        <span class="op-summary">Install a plugin by downloading its .zip from a URL (SSRF-guarded)</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-infrastructure" data-tag="infrastructure" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Infrastructure</span>
+          <span class="api-group-slug mono">#infrastructure</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">13 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/config read the effective infrastructure configuration for the dashboard form">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/config</code>
+        <span class="op-summary">Read the effective infrastructure configuration for the dashboard form</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure put /api/infra/config save infrastructure configuration to .env file">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/infra/config</code>
+        <span class="op-summary">Save infrastructure configuration to .env file</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/engines get available whatsapp engines">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/engines</code>
+        <span class="op-summary">Get available WhatsApp engines</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/engines/current get current active engine">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/engines/current</code>
+        <span class="op-summary">Get current active engine</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/export-data export all data from data db for migration">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/export-data</code>
+        <span class="op-summary">Export all data from Data DB for migration</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/health health check endpoint">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/health</code>
+        <span class="op-summary">Health check endpoint</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure post /api/infra/import-data import data to data db (replaces existing data)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/infra/import-data</code>
+        <span class="op-summary">Import data to Data DB (replaces existing data)</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure post /api/infra/restart request server restart with docker orchestration">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/infra/restart</code>
+        <span class="op-summary">Request server restart with Docker orchestration</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/status get infrastructure status">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/status</code>
+        <span class="op-summary">Get infrastructure status</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/storage/export export all storage files as tar.gz">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/storage/export</code>
+        <span class="op-summary">Export all storage files as tar.gz</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/storage/files/count get file count in current storage">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/storage/files/count</code>
+        <span class="op-summary">Get file count in current storage</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure post /api/infra/storage/import import storage files from tar.gz">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/infra/storage/import</code>
+        <span class="op-summary">Import storage files from tar.gz</span>
+      </div>
+      <div class="api-op" data-search="infrastructure infrastructure get /api/infra/update-check compare the running version with the latest openwa release">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/infra/update-check</code>
+        <span class="op-summary">Compare the running version with the latest OpenWA release</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-contacts" data-tag="contacts" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Contacts</span>
+          <span class="api-group-slug mono">#contacts</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">12 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="contacts contacts get /api/sessions/{sessionid}/contacts get all contacts for a session">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts</code>
+        <span class="op-summary">Get all contacts for a session</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts delete /api/sessions/{sessionid}/contacts/{contactid} remove a contact from the account's addressbook">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/{contactId}</code>
+        <span class="op-summary">Remove a contact from the account's addressbook</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts get /api/sessions/{sessionid}/contacts/{contactid} get a specific contact by id">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/{contactId}</code>
+        <span class="op-summary">Get a specific contact by ID</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts put /api/sessions/{sessionid}/contacts/{contactid} save a contact to the account's addressbook, or edit an existing entry">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/{contactId}</code>
+        <span class="op-summary">Save a contact to the account's addressbook, or edit an existing entry</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts delete /api/sessions/{sessionid}/contacts/{contactid}/block unblock a contact">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/{contactId}/block</code>
+        <span class="op-summary">Unblock a contact</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts post /api/sessions/{sessionid}/contacts/{contactid}/block block a contact">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/{contactId}/block</code>
+        <span class="op-summary">Block a contact</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts get /api/sessions/{sessionid}/contacts/{contactid}/phone resolve a contact id (e.g. an @lid) to a phone number — best-effort">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/{contactId}/phone</code>
+        <span class="op-summary">Resolve a contact id (e.g. an @lid) to a phone number — best-effort</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts get /api/sessions/{sessionid}/contacts/{contactid}/profile-picture get profile picture url for a contact">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/{contactId}/profile-picture</code>
+        <span class="op-summary">Get profile picture URL for a contact</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts get /api/sessions/{sessionid}/contacts/{number}/lid look up the lid of a phone number">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/{number}/lid</code>
+        <span class="op-summary">Look up the LID of a phone number</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts get /api/sessions/{sessionid}/contacts/blocked list the contacts this account has blocked">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/blocked</code>
+        <span class="op-summary">List the contacts this account has blocked</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts get /api/sessions/{sessionid}/contacts/check/{number} check if a phone number exists on whatsapp">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/check/{number}</code>
+        <span class="op-summary">Check if a phone number exists on WhatsApp</span>
+      </div>
+      <div class="api-op" data-search="contacts contacts get /api/sessions/{sessionid}/contacts/profile-pictures batch-resolve profile picture urls for up to 50 contacts">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/contacts/profile-pictures</code>
+        <span class="op-summary">Batch-resolve profile picture URLs for up to 50 contacts</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-integration" data-tag="integration" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Integration Fabric</span>
+          <span class="api-group-slug mono">#integration</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">12 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="integration integration fabric delete /api/ingress/{pluginid}/{instanceid}/{path} ">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/ingress/{pluginId}/{instanceId}/{path}</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric get /api/ingress/{pluginid}/{instanceid}/{path} ">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/ingress/{pluginId}/{instanceId}/{path}</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric patch /api/ingress/{pluginid}/{instanceid}/{path} ">
+        <span class="method method-patch">PATCH</span>
+        <code class="op-path">/api/ingress/{pluginId}/{instanceId}/{path}</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric post /api/ingress/{pluginid}/{instanceid}/{path} ">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/ingress/{pluginId}/{instanceId}/{path}</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric put /api/ingress/{pluginid}/{instanceid}/{path} ">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/ingress/{pluginId}/{instanceId}/{path}</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric post /api/integration/instances/{pluginid}/{instanceid}/redrive ">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/integration/instances/{pluginId}/{instanceId}/redrive</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric get /api/integration/plugins/{pluginid}/instances ">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/integration/plugins/{pluginId}/instances</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric post /api/integration/plugins/{pluginid}/instances ">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/integration/plugins/{pluginId}/instances</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric delete /api/integration/plugins/{pluginid}/instances/{instanceid} ">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/integration/plugins/{pluginId}/instances/{instanceId}</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric get /api/integration/plugins/{pluginid}/instances/{instanceid} ">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/integration/plugins/{pluginId}/instances/{instanceId}</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric patch /api/integration/plugins/{pluginid}/instances/{instanceid} ">
+        <span class="method method-patch">PATCH</span>
+        <code class="op-path">/api/integration/plugins/{pluginId}/instances/{instanceId}</code>
+        <span class="op-summary"></span>
+      </div>
+      <div class="api-op" data-search="integration integration fabric post /api/integration/plugins/{pluginid}/instances/{instanceid}/regenerate-secret ">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/integration/plugins/{pluginId}/instances/{instanceId}/regenerate-secret</code>
+        <span class="op-summary"></span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-auth" data-tag="auth" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Authentication &amp; API Keys</span>
+          <span class="api-group-slug mono">#auth</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">10 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="auth authentication &amp; api keys get /api/auth/api-keys list all api keys (admin only)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/auth/api-keys</code>
+        <span class="op-summary">List all API keys (admin only)</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys post /api/auth/api-keys create a new api key (admin only)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/auth/api-keys</code>
+        <span class="op-summary">Create a new API key (admin only)</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys delete /api/auth/api-keys/{id} delete api key (admin only)">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/auth/api-keys/{id}</code>
+        <span class="op-summary">Delete API key (admin only)</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys get /api/auth/api-keys/{id} get api key details (admin only)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/auth/api-keys/{id}</code>
+        <span class="op-summary">Get API key details (admin only)</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys put /api/auth/api-keys/{id} update api key (admin only)">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/auth/api-keys/{id}</code>
+        <span class="op-summary">Update API key (admin only)</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys post /api/auth/api-keys/{id}/revoke revoke api key (admin only)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/auth/api-keys/{id}/revoke</code>
+        <span class="op-summary">Revoke API key (admin only)</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys delete /api/auth/session revoke the current browser session and clear the session cookie">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/auth/session</code>
+        <span class="op-summary">Revoke the current browser session and clear the session cookie</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys get /api/auth/session validate the active browser session cookie or api key header">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/auth/session</code>
+        <span class="op-summary">Validate the active browser session cookie or API key header</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys post /api/auth/session exchange an api key header for an httponly browser session cookie">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/auth/session</code>
+        <span class="op-summary">Exchange an API key header for an HttpOnly browser session cookie</span>
+      </div>
+      <div class="api-op" data-search="auth authentication &amp; api keys post /api/auth/validate validate an api key">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/auth/validate</code>
+        <span class="op-summary">Validate an API key</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-channels" data-tag="channels" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Channels</span>
+          <span class="api-group-slug mono">#channels</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">10 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="channels channels get /api/sessions/{sessionid}/channels get all subscribed channels/newsletters">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels</code>
+        <span class="op-summary">Get all subscribed channels/newsletters</span>
+      </div>
+      <div class="api-op" data-search="channels channels post /api/sessions/{sessionid}/channels create a channel">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels</code>
+        <span class="op-summary">Create a channel</span>
+      </div>
+      <div class="api-op" data-search="channels channels delete /api/sessions/{sessionid}/channels/{channelid} unsubscribe from a channel">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels/{channelId}</code>
+        <span class="op-summary">Unsubscribe from a channel</span>
+      </div>
+      <div class="api-op" data-search="channels channels get /api/sessions/{sessionid}/channels/{channelid} get a specific channel by id">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels/{channelId}</code>
+        <span class="op-summary">Get a specific channel by ID</span>
+      </div>
+      <div class="api-op" data-search="channels channels post /api/sessions/{sessionid}/channels/{channelid}/admins/demote demote a channel admin back to a subscriber">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels/{channelId}/admins/demote</code>
+        <span class="op-summary">Demote a channel admin back to a subscriber</span>
+      </div>
+      <div class="api-op" data-search="channels channels post /api/sessions/{sessionid}/channels/{channelid}/delete delete a channel this account owns">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels/{channelId}/delete</code>
+        <span class="op-summary">Delete a channel this account owns</span>
+      </div>
+      <div class="api-op" data-search="channels channels get /api/sessions/{sessionid}/channels/{channelid}/messages get messages from a channel">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels/{channelId}/messages</code>
+        <span class="op-summary">Get messages from a channel</span>
+      </div>
+      <div class="api-op" data-search="channels channels post /api/sessions/{sessionid}/channels/{channelid}/mute mute or unmute a channel">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels/{channelId}/mute</code>
+        <span class="op-summary">Mute or unmute a channel</span>
+      </div>
+      <div class="api-op" data-search="channels channels post /api/sessions/{sessionid}/channels/{channelid}/owner/transfer transfer channel ownership to another account">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels/{channelId}/owner/transfer</code>
+        <span class="op-summary">Transfer channel ownership to another account</span>
+      </div>
+      <div class="api-op" data-search="channels channels post /api/sessions/{sessionid}/channels/subscribe subscribe to a channel using invite code">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/channels/subscribe</code>
+        <span class="op-summary">Subscribe to a channel using invite code</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-webhooks" data-tag="webhooks" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Webhooks</span>
+          <span class="api-group-slug mono">#webhooks</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">9 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="webhooks webhooks get /api/sessions/{sessionid}/webhooks list all webhooks for a session">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/webhooks</code>
+        <span class="op-summary">List all webhooks for a session</span>
+      </div>
+      <div class="api-op" data-search="webhooks webhooks post /api/sessions/{sessionid}/webhooks create a webhook for the session">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/webhooks</code>
+        <span class="op-summary">Create a webhook for the session</span>
+      </div>
+      <div class="api-op" data-search="webhooks webhooks delete /api/sessions/{sessionid}/webhooks/{id} delete a webhook">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/webhooks/{id}</code>
+        <span class="op-summary">Delete a webhook</span>
+      </div>
+      <div class="api-op" data-search="webhooks webhooks get /api/sessions/{sessionid}/webhooks/{id} get a webhook by id">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/webhooks/{id}</code>
+        <span class="op-summary">Get a webhook by ID</span>
+      </div>
+      <div class="api-op" data-search="webhooks webhooks put /api/sessions/{sessionid}/webhooks/{id} update a webhook">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/webhooks/{id}</code>
+        <span class="op-summary">Update a webhook</span>
+      </div>
+      <div class="api-op" data-search="webhooks webhooks post /api/sessions/{sessionid}/webhooks/{id}/test test a webhook by sending a test payload">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/webhooks/{id}/test</code>
+        <span class="op-summary">Test a webhook by sending a test payload</span>
+      </div>
+      <div class="api-op" data-search="webhooks webhooks get /api/webhooks list webhooks visible to the calling key (scoped to its allowed sessions)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/webhooks</code>
+        <span class="op-summary">List webhooks visible to the calling key (scoped to its allowed sessions)</span>
+      </div>
+      <div class="api-op" data-search="webhooks webhooks get /api/webhooks/delivery-failures list failed or unsent webhook deliveries, most recent first">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/webhooks/delivery-failures</code>
+        <span class="op-summary">List failed or unsent webhook deliveries, most recent first</span>
+      </div>
+      <div class="api-op" data-search="webhooks webhooks post /api/webhooks/delivery-failures/redrive replay recorded webhook deliveries that still hold their event data">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/webhooks/delivery-failures/redrive</code>
+        <span class="op-summary">Replay recorded webhook deliveries that still hold their event data</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-labels" data-tag="labels" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Labels</span>
+          <span class="api-group-slug mono">#labels</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">8 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="labels labels get /api/sessions/{sessionid}/labels get all labels (whatsapp business only)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/labels</code>
+        <span class="op-summary">Get all labels (WhatsApp Business only)</span>
+      </div>
+      <div class="api-op" data-search="labels labels delete /api/sessions/{sessionid}/labels/{labelid} delete a label">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/labels/{labelId}</code>
+        <span class="op-summary">Delete a label</span>
+      </div>
+      <div class="api-op" data-search="labels labels get /api/sessions/{sessionid}/labels/{labelid} get a specific label by id">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/labels/{labelId}</code>
+        <span class="op-summary">Get a specific label by ID</span>
+      </div>
+      <div class="api-op" data-search="labels labels put /api/sessions/{sessionid}/labels/{labelid} create or update a label">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/labels/{labelId}</code>
+        <span class="op-summary">Create or update a label</span>
+      </div>
+      <div class="api-op" data-search="labels labels get /api/sessions/{sessionid}/labels/{labelid}/chats get every chat carrying a label">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/labels/{labelId}/chats</code>
+        <span class="op-summary">Get every chat carrying a label</span>
+      </div>
+      <div class="api-op" data-search="labels labels get /api/sessions/{sessionid}/labels/chat/{chatid} get labels for a specific chat">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/labels/chat/{chatId}</code>
+        <span class="op-summary">Get labels for a specific chat</span>
+      </div>
+      <div class="api-op" data-search="labels labels post /api/sessions/{sessionid}/labels/chat/{chatid} add a label to a chat">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/labels/chat/{chatId}</code>
+        <span class="op-summary">Add a label to a chat</span>
+      </div>
+      <div class="api-op" data-search="labels labels delete /api/sessions/{sessionid}/labels/chat/{chatid}/{labelid} remove a label from a chat">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/labels/chat/{chatId}/{labelId}</code>
+        <span class="op-summary">Remove a label from a chat</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-status" data-tag="status" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Status / Stories</span>
+          <span class="api-group-slug mono">#status</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">8 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="status status / stories get /api/sessions/{sessionid}/status get all contact status updates">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/status</code>
+        <span class="op-summary">Get all contact status updates</span>
+      </div>
+      <div class="api-op" data-search="status status / stories delete /api/sessions/{sessionid}/status/{id} delete own status">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/status/{id}</code>
+        <span class="op-summary">Delete own status</span>
+      </div>
+      <div class="api-op" data-search="status status / stories get /api/sessions/{sessionid}/status/{id} get status updates from a specific contact">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/status/{id}</code>
+        <span class="op-summary">Get status updates from a specific contact</span>
+      </div>
+      <div class="api-op" data-search="status status / stories get /api/sessions/{sessionid}/status/{statusid}/media stream a stored status media file">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/status/{statusId}/media</code>
+        <span class="op-summary">Stream a stored status media file</span>
+      </div>
+      <div class="api-op" data-search="status status / stories post /api/sessions/{sessionid}/status/send-image post an image status">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/status/send-image</code>
+        <span class="op-summary">Post an image status</span>
+      </div>
+      <div class="api-op" data-search="status status / stories post /api/sessions/{sessionid}/status/send-text post a text status">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/status/send-text</code>
+        <span class="op-summary">Post a text status</span>
+      </div>
+      <div class="api-op" data-search="status status / stories post /api/sessions/{sessionid}/status/send-video post a video status">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/status/send-video</code>
+        <span class="op-summary">Post a video status</span>
+      </div>
+      <div class="api-op" data-search="status status / stories post /api/sessions/{sessionid}/status/send-voice post an audio status as a voice note">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/status/send-voice</code>
+        <span class="op-summary">Post an audio status as a voice note</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-automation" data-tag="automation" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Automation Rules</span>
+          <span class="api-group-slug mono">#automation</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">5 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="automation automation rules get /api/sessions/{sessionid}/automation-rules list the session’s autoreply rules">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/automation-rules</code>
+        <span class="op-summary">List the session’s autoreply rules</span>
+      </div>
+      <div class="api-op" data-search="automation automation rules post /api/sessions/{sessionid}/automation-rules create an autoreply rule">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/automation-rules</code>
+        <span class="op-summary">Create an autoreply rule</span>
+      </div>
+      <div class="api-op" data-search="automation automation rules delete /api/sessions/{sessionid}/automation-rules/{ruleid} delete an autoreply rule">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/automation-rules/{ruleId}</code>
+        <span class="op-summary">Delete an autoreply rule</span>
+      </div>
+      <div class="api-op" data-search="automation automation rules get /api/sessions/{sessionid}/automation-rules/{ruleid} get one autoreply rule">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/automation-rules/{ruleId}</code>
+        <span class="op-summary">Get one autoreply rule</span>
+      </div>
+      <div class="api-op" data-search="automation automation rules put /api/sessions/{sessionid}/automation-rules/{ruleid} update an autoreply rule">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/automation-rules/{ruleId}</code>
+        <span class="op-summary">Update an autoreply rule</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-templates" data-tag="templates" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Templates</span>
+          <span class="api-group-slug mono">#templates</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">5 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="templates templates get /api/sessions/{sessionid}/templates list all templates for a session">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/templates</code>
+        <span class="op-summary">List all templates for a session</span>
+      </div>
+      <div class="api-op" data-search="templates templates post /api/sessions/{sessionid}/templates create a message template for the session">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/templates</code>
+        <span class="op-summary">Create a message template for the session</span>
+      </div>
+      <div class="api-op" data-search="templates templates delete /api/sessions/{sessionid}/templates/{id} delete a template">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/templates/{id}</code>
+        <span class="op-summary">Delete a template</span>
+      </div>
+      <div class="api-op" data-search="templates templates get /api/sessions/{sessionid}/templates/{id} get a template by id">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/templates/{id}</code>
+        <span class="op-summary">Get a template by ID</span>
+      </div>
+      <div class="api-op" data-search="templates templates put /api/sessions/{sessionid}/templates/{id} update a template">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/templates/{id}</code>
+        <span class="op-summary">Update a template</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-profile" data-tag="profile" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Profile</span>
+          <span class="api-group-slug mono">#profile</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">4 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="profile profile put /api/sessions/{sessionid}/profile/name set the account display name">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/profile/name</code>
+        <span class="op-summary">Set the account display name</span>
+      </div>
+      <div class="api-op" data-search="profile profile delete /api/sessions/{sessionid}/profile/picture remove the account's profile picture">
+        <span class="method method-delete">DELETE</span>
+        <code class="op-path">/api/sessions/{sessionId}/profile/picture</code>
+        <span class="op-summary">Remove the account's profile picture</span>
+      </div>
+      <div class="api-op" data-search="profile profile put /api/sessions/{sessionid}/profile/picture set the account profile picture (url or base64 image)">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/profile/picture</code>
+        <span class="op-summary">Set the account profile picture (URL or base64 image)</span>
+      </div>
+      <div class="api-op" data-search="profile profile put /api/sessions/{sessionid}/profile/status set the account about/status text">
+        <span class="method method-put">PUT</span>
+        <code class="op-path">/api/sessions/{sessionId}/profile/status</code>
+        <span class="op-summary">Set the account about/status text</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-catalog" data-tag="catalog" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Catalog &amp; Products</span>
+          <span class="api-group-slug mono">#catalog</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">4 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="catalog catalog &amp; products get /api/sessions/{sessionid}/catalog get business catalog info (baileys engine only)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/catalog</code>
+        <span class="op-summary">Get business catalog info (Baileys engine only)</span>
+      </div>
+      <div class="api-op" data-search="catalog catalog &amp; products get /api/sessions/{sessionid}/catalog/products list catalog products (baileys engine only)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/catalog/products</code>
+        <span class="op-summary">List catalog products (Baileys engine only)</span>
+      </div>
+      <div class="api-op" data-search="catalog catalog &amp; products get /api/sessions/{sessionid}/catalog/products/{productid} get a specific product (baileys engine only)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/catalog/products/{productId}</code>
+        <span class="op-summary">Get a specific product (Baileys engine only)</span>
+      </div>
+      <div class="api-op" data-search="catalog catalog &amp; products post /api/sessions/{sessionid}/messages/send-product send a product message (baileys engine only)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/messages/send-product</code>
+        <span class="op-summary">Send a product message (Baileys engine only)</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-health" data-tag="health" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Health Checks</span>
+          <span class="api-group-slug mono">#health</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">3 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="health health checks get /api/health basic health check">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/health</code>
+        <span class="op-summary">Basic health check</span>
+      </div>
+      <div class="api-op" data-search="health health checks get /api/health/live liveness probe for kubernetes">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/health/live</code>
+        <span class="op-summary">Liveness probe for Kubernetes</span>
+      </div>
+      <div class="api-op" data-search="health health checks get /api/health/ready readiness probe — verifies the auth/audit + data databases respond">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/health/ready</code>
+        <span class="op-summary">Readiness probe — verifies the auth/audit + data databases respond</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-statistics" data-tag="statistics" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Statistics</span>
+          <span class="api-group-slug mono">#statistics</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">3 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="statistics statistics get /api/stats/messages get message statistics with time series">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/stats/messages</code>
+        <span class="op-summary">Get message statistics with time series</span>
+      </div>
+      <div class="api-op" data-search="statistics statistics get /api/stats/overview get overall statistics">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/stats/overview</code>
+        <span class="op-summary">Get overall statistics</span>
+      </div>
+      <div class="api-op" data-search="statistics statistics get /api/stats/sessions/{sessionid} get statistics for a specific session">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/stats/sessions/{sessionId}</code>
+        <span class="op-summary">Get statistics for a specific session</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-media" data-tag="media" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Media Conversion</span>
+          <span class="api-group-slug mono">#media</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">3 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="media media conversion get /api/sessions/{sessionid}/media/convert whether server-side media conversion is available">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/sessions/{sessionId}/media/convert</code>
+        <span class="op-summary">Whether server-side media conversion is available</span>
+      </div>
+      <div class="api-op" data-search="media media conversion post /api/sessions/{sessionid}/media/convert/video convert video into a whatsapp-compatible mp4">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/media/convert/video</code>
+        <span class="op-summary">Convert video into a WhatsApp-compatible MP4</span>
+      </div>
+      <div class="api-op" data-search="media media conversion post /api/sessions/{sessionid}/media/convert/voice convert audio into a whatsapp voice note (ogg/opus)">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/media/convert/voice</code>
+        <span class="op-summary">Convert audio into a WhatsApp voice note (Ogg/Opus)</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-calls" data-tag="calls" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Calls</span>
+          <span class="api-group-slug mono">#calls</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">2 endpoints</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="calls calls post /api/sessions/{sessionid}/calls/{callid}/reject reject a ringing incoming call">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/calls/{callId}/reject</code>
+        <span class="op-summary">Reject a ringing incoming call</span>
+      </div>
+      <div class="api-op" data-search="calls calls post /api/sessions/{sessionid}/calls/link generate a shareable whatsapp call link">
+        <span class="method method-post">POST</span>
+        <code class="op-path">/api/sessions/{sessionId}/calls/link</code>
+        <span class="op-summary">Generate a shareable WhatsApp call link</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-audit" data-tag="audit" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Audit Logs</span>
+          <span class="api-group-slug mono">#audit</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">1 endpoint</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="audit audit logs get /api/audit list audit logs with optional filters">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/audit</code>
+        <span class="op-summary">List audit logs with optional filters</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-settings" data-tag="settings" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Settings</span>
+          <span class="api-group-slug mono">#settings</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">1 endpoint</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="settings settings get /api/settings get application settings">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/settings</code>
+        <span class="op-summary">Get application settings</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-metrics" data-tag="metrics" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Prometheus Metrics</span>
+          <span class="api-group-slug mono">#metrics</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">1 endpoint</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="metrics prometheus metrics get /api/metrics prometheus metrics (requires metrics_token bearer)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/metrics</code>
+        <span class="op-summary">Prometheus metrics (requires METRICS_TOKEN bearer)</span>
+      </div></div>
+    </details>
+
+    <details class="glass api-group" id="tag-search" data-tag="search" >
+      <summary class="api-group-head">
+        <div>
+          <span class="api-group-title">Message Search</span>
+          <span class="api-group-slug mono">#search</span>
+        </div>
+        <div class="api-group-right">
+          <span class="api-count">1 endpoint</span>
+          <span class="api-chev">▾</span>
+        </div>
+      </summary>
+      <div class="api-ops-list">
+      <div class="api-op" data-search="search message search get /api/search search messages across sessions (active search provider)">
+        <span class="method method-get">GET</span>
+        <code class="op-path">/api/search</code>
+        <span class="op-summary">Search messages across sessions (active search provider)</span>
+      </div></div>
+    </details>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <span>Made with ❤️ by Shouvik Das · CodeWA · MIT License © <span class="js-year">2026</span></span>
+        <a href="./index.html" style="color:var(--cyan-bright);">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

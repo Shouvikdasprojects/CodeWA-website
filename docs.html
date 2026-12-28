@@ -26,22 +26,35 @@
         <span class="brand-text">CodeWA</span>
         <span class="pill" style="padding:2px 9px;font-size:0.7rem;">Docs v1.0.1</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="./index.html">Home</a>
-        <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">API Reference</a>
+        <a href="./docs.html" class="active">Docs</a>
+        <a href="./api-reference.html">API Reference</a>
         <a href="https://github.com/Shouvikdasprojects/CodeWA-plugins" target="_blank" rel="noopener">Plugins</a>
         <a href="https://github.com/Shouvikdasprojects/CodeWA-n8n" target="_blank" rel="noopener">n8n</a>
       </nav>
       <div class="nav-actions">
         <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☀️</button>
-        <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Dashboard →</a>
+        <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm hide-sm">Dashboard →</a>
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
 
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="./index.html">Home</a>
+      <a href="./docs.html">Documentation</a>
+      <a href="./api-reference.html">API Reference (208)</a>
+      <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">Live Swagger UI →</a>
+      <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:8px;justify-content:center;">Open Dashboard →</a>
+    </div>
+  </div>
+
   <div class="container docs-layout">
     <aside class="glass docs-sidebar">
-      <input type="search" id="docsSearch" class="docs-search" placeholder="Filter docs…" aria-label="Filter docs" />
+      <input type="search" id="docsSearch" class="docs-search" placeholder="Filter docs… (Ctrl+K)" aria-label="Filter docs" />
       <nav class="docs-nav">
         <div class="docs-nav-group">
           <div class="docs-nav-title">Getting Started</div>

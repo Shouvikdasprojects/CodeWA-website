@@ -27,101 +27,161 @@
         <img src="./assets/codewa_logo.png" alt="CodeWA" />
         <span class="brand-text">CodeWA</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="#capabilities">Capabilities</a>
+        <a href="#architecture">Architecture</a>
         <a href="#quickstart">Quick Start</a>
-        <a href="#plugins">Plugins</a>
-        <a href="#antiban">Anti-Ban</a>
+        <a href="#compare">Compare</a>
         <a href="./docs.html">Docs</a>
-        <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">API Ref</a>
+        <a href="./api-reference.html">API Ref</a>
       </nav>
       <div class="nav-actions">
         <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☀️</button>
-        <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener" class="btn btn-glass btn-sm">GitHub</a>
-        <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Dashboard →</a>
+        <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener" class="btn btn-glass btn-sm hide-sm">GitHub</a>
+        <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm hide-sm">Dashboard →</a>
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
 
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <a href="#capabilities">01 · Capabilities</a>
+      <a href="#architecture">02 · Architecture</a>
+      <a href="#quickstart">03 · Quick Start</a>
+      <a href="#compare">04 · CodeWA vs SaaS</a>
+      <a href="#antiban">05 · Anti-Ban</a>
+      <a href="#plugins">06 · Plugins</a>
+      <a href="#changelog">07 · Changelog</a>
+      <a href="#faq">08 · FAQ</a>
+      <a href="./docs.html">Documentation</a>
+      <a href="./api-reference.html">API Reference (208)</a>
+      <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener">GitHub Repo</a>
+      <a href="https://codewa-api.onrender.com" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:8px;justify-content:center;">Open Dashboard →</a>
+    </div>
+  </div>
+
   <!-- Hero -->
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-badges">
-          <a href="#quickstart" class="pill"><span class="dot pulse"></span> v1.0.1 Released · Deploy Free</a>
-          <span class="pill" id="liveApiStatus"><span class="dot pulse"></span> Checking API…</span>
-        </div>
-
-        <h1>
-          Modern Self-Hosted<br />
-          <span class="grad-text">WhatsApp API Gateway</span>
-        </h1>
-        <p class="hero-sub">
-          Turn any WhatsApp account into a fast, developer-friendly REST API, WebSocket &amp; HMAC Webhook server.
-          Built with low-RAM Baileys, built-in anti-ban pacing, plugins, and n8n nodes.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#quickstart" class="btn btn-primary">Get Started →</a>
-          <a href="./docs.html" class="btn btn-glass">Read Documentation</a>
-          <a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener" class="btn btn-glass">Open Swagger API</a>
-        </div>
-
-        <div class="hero-meta">
-          <span>✦ 100% Free &amp; MIT Licensed</span>
-          <span>✦ Low RAM (~30–80 MB / session)</span>
-          <span>✦ Built-in Anti-Ban Guardrails</span>
-          <span>✦ No Docker Required</span>
-        </div>
-
-        <!-- Animated Request -> Phone -> Webhook Preview -->
-        <div class="glass demo-wrap">
-          <div class="demo-card">
-            <div class="demo-head">
-              <div class="win-dots"><span></span><span></span><span></span></div>
-              <span>POST /messages/send-text</span>
-            </div>
-            <pre class="demo-code"><code><span class="tok-k">curl</span> -X POST https://codewa-api.onrender.com/api/\
-  sessions/{id}/messages/send-text \
-  -H <span class="tok-s">"X-API-Key: $API_KEY"</span> \
-  -H <span class="tok-s">"Content-Type: application/json"</span> \
-  -d <span class="tok-p">'{
-    "chatId": "919876543210@c.us",
-    "text": "Order #4821 shipped! 🚀"
-  }'</span></code></pre>
+    <section class="hero" id="hero">
+      <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
+      <div class="container hero-split">
+        <div class="hero-left">
+          <div class="hero-badges">
+            <a href="#changelog" class="pill"><span class="dot pulse"></span> v1.0.1 Released · What&rsquo;s new →</a>
+            <span class="pill" id="liveApiStatus"><span class="dot pulse"></span> Checking API…</span>
           </div>
 
-          <div class="flow-arrow">→</div>
+          <h1 class="hero-lineup">
+            <span class="ln"><span>Modern Self-Hosted</span></span>
+            <span class="ln"><span class="grad-text">WhatsApp API</span></span>
+            <span class="ln"><span class="grad-text">Gateway</span></span>
+          </h1>
+          <p class="hero-sub">
+            Turn any WhatsApp account into a fast REST API, WebSocket &amp; HMAC Webhook server.
+            Powered by low-RAM Baileys, built-in anti-ban pacing, 12 plugins, and n8n nodes.
+          </p>
 
-          <div class="phone">
-            <div class="phone-top">
-              <span>● CodeWA Chat</span>
-              <span class="mono">201 OK</span>
+          <div class="hero-cta">
+            <a href="#quickstart" class="btn btn-primary">Get Started →</a>
+            <a href="./api-reference.html" class="btn btn-glass">API Reference (208)</a>
+            <a href="./docs.html" class="btn btn-glass">Read Docs</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>✦ 100% Free &amp; MIT</span>
+            <span>✦ ~30–80 MB / session</span>
+            <span>✦ Anti-Ban ON</span>
+            <span>✦ No Docker Needed</span>
+            <button id="motionToggle" class="motion-btn" type="button" aria-label="Pause animation">⏸ Pause motion</button>
+          </div>
+        </div>
+
+        <!-- Animated CodeWA Live Request -> Hub -> Phone -> Webhook Showcase -->
+        <div class="hero-stage" id="heroStage">
+          <div class="stage-bg-rings" aria-hidden="true">
+            <span class="ring r1"></span>
+            <span class="ring r2"></span>
+            <span class="ring r3"></span>
+          </div>
+
+          <div class="stage-left">
+            <!-- Top-left: your app request card -->
+            <div class="glass stage-card" id="reqCard">
+              <div class="stage-card-head">
+                <div class="win-dots mono-dots"><span></span><span></span><span></span></div>
+                <span>your app</span>
+                <span class="stage-pill-live" id="reqPill">201 Created</span>
+              </div>
+              <pre class="stage-code"><code><span class="tok-k">POST</span> /api/sessions/main/messages/send-text
+<span class="tok-m">Host:</span> codewa-api.onrender.com
+<span class="tok-m">X-API-Key:</span> <span class="tok-s">cwa_k1_••••••••</span>
+
+{ <span class="tok-s">"chatId"</span>: <span class="tok-p">"919876543210@c.us"</span>,
+  <span class="tok-s">"text"</span>: <span class="tok-p" id="reqBodyText">"Order #4821 shipped! 🚀"</span> }</code></pre>
             </div>
-            <div class="chat-bubble chat-out">
-              Order #4821 shipped! 🚀
-              <span class="chat-time">14:32 ✓✓</span>
+
+            <!-- Central glowing CodeWA hub -->
+            <div class="stage-hub-row">
+              <div class="stage-hub">
+                <span class="hub-pulse"></span>
+                <img src="./assets/codewa_logo.png" alt="CodeWA" />
+                <span class="hub-label">CodeWA</span>
+              </div>
+              <div class="stage-status-pills">
+                <span class="s-pill s-ok" id="pillCreated">201 Created</span>
+                <span class="s-pill s-del" id="pillDelivered">✓✓ delivered</span>
+                <span class="s-pill s-wh" id="pillEvent">message.received</span>
+              </div>
             </div>
-            <div class="chat-bubble chat-in">
-              Thanks! Got the tracking link 👍
-              <span class="chat-time">14:33</span>
+
+            <!-- Bottom-left: your webhook card -->
+            <div class="glass stage-card" id="whCard">
+              <div class="stage-card-head">
+                <div class="win-dots mono-dots"><span></span><span></span><span></span></div>
+                <span>your webhook</span>
+                <span class="stage-pill-hmac">HMAC ✓</span>
+              </div>
+              <pre class="stage-code"><code><span class="tok-k">POST</span> https://yourapp.com/webhook
+<span class="tok-m">X-OpenWA-Signature:</span> <span class="tok-s" id="whSig">sha256=9f2c••••a81e</span>
+
+{ <span class="tok-s">"event"</span>: <span class="tok-p" id="whEvent">"message.received"</span>,
+  <span class="tok-s">"body"</span>: <span class="tok-p" id="whBody">"Got the link, thanks! 👍"</span> }</code></pre>
             </div>
           </div>
 
-          <div class="flow-arrow">→</div>
-
-          <div class="demo-card">
-            <div class="demo-head">
-              <div class="win-dots"><span></span><span></span><span></span></div>
-              <span>Webhook · HMAC-SHA256</span>
+          <!-- Far-right: Realistic WhatsApp Smartphone Mockup -->
+          <div class="wa-phone">
+            <div class="wa-notch"></div>
+            <div class="wa-status-bar">
+              <span>9:41</span>
+              <span class="wa-status-icons">5G ▮▮▮ 100%</span>
             </div>
-            <pre class="demo-code"><code>{
-  <span class="tok-k">"event"</span>: <span class="tok-s">"message.received"</span>,
-  <span class="tok-k">"sessionId"</span>: <span class="tok-s">"sales-bot"</span>,
-  <span class="tok-k">"from"</span>: <span class="tok-s">"919876543210@c.us"</span>,
-  <span class="tok-k">"body"</span>: <span class="tok-s">"Thanks! Got the link 👍"</span>,
-  <span class="tok-k">"verified"</span>: <span class="tok-n">true</span>
-}</code></pre>
+            <div class="wa-header">
+              <span class="wa-back">‹</span>
+              <div class="wa-avatar">
+                <img src="./assets/codewa_logo.png" alt="CodeWA Bot" />
+              </div>
+              <div class="wa-contact">
+                <strong>+91 98765 43210</strong>
+                <span id="waPresence">online · verified</span>
+              </div>
+            </div>
+            <div class="wa-chat-body" id="waChatBody">
+              <div class="wa-date">TODAY</div>
+              <div class="wa-msg wa-out">
+                Order #4821 shipped! 🚀
+                <span class="wa-meta">14:32 <b class="wa-ticks">✓✓</b></span>
+              </div>
+              <div class="wa-msg wa-in">
+                Got the link, thanks! 👍
+                <span class="wa-meta">14:33</span>
+              </div>
+            </div>
+            <div class="wa-input-bar">
+              <span class="wa-input-pill">Message</span>
+              <span class="wa-mic">➤</span>
+            </div>
           </div>
         </div>
       </div>
@@ -357,6 +417,200 @@ npm run dev   # API: http://localhost:2785 | UI: http://localhost:2886</code></p
       </div>
     </section>
 
+    <!-- Architecture Flow + Live Flipping .env Card -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Architecture</span>
+          <h2>Engineered for low RAM &amp; zero lock-in</h2>
+          <p style="color:var(--text-muted);margin:10px auto 0;max-width:640px;">Switch database, engine, or anti-ban tuning with a single environment variable — zero code changes required.</p>
+        </div>
+        <div class="arch-split">
+          <div class="arch-features">
+            <div class="glass arch-node arch-core">
+              <span class="arch-tag">Pluggable Core · Node 22</span>
+              <h3>Baileys 7.2.4 + 5 Pairing Patches</h3>
+              <p>Runs comfortably in Render&rsquo;s 512 MB Free Tier (~30–80 MB/session) with strict <code>400</code> validation and automatic boot retry.</p>
+            </div>
+            <div class="glass arch-node">
+              <span class="arch-tag">Safety &amp; Persistence</span>
+              <h3>Neon PostgreSQL + HMAC Webhooks</h3>
+              <p>14-day automatic retention pruning keeps free-tier storage lean while every event signs with <code>X-OpenWA-Signature</code>.</p>
+            </div>
+          </div>
+          <div class="glass env-card">
+            <div class="stage-card-head">
+              <div class="win-dots mono-dots"><span></span><span></span><span></span></div>
+              <span>.env</span>
+              <span class="stage-pill-live">Zero code changes</span>
+            </div>
+            <pre class="env-code"><code><span class="tok-m"># Engine &amp; Runtime</span>
+ENGINE_TYPE=<span class="env-flip" id="envEngine">baileys</span>
+NODE_OPTIONS=<span class="tok-s">--max-old-space-size=384</span>
+
+<span class="tok-m"># Database &amp; Retention</span>
+DATABASE_TYPE=<span class="env-flip" id="envDb">postgres</span>
+MESSAGE_RETENTION_DAYS=<span class="env-flip" id="envRet">14</span>
+
+<span class="tok-m"># Anti-Ban Guardrails</span>
+SEND_PACING_ENABLED=<span class="env-flip" id="envPacing">true</span>
+SIMULATE_TYPING=<span class="env-flip" id="envTyping">true</span>
+SIMULATE_TYPING_MAX_MS=<span class="tok-p">5000</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack 4x2 Bento -->
+    <section class="section" id="tech">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tech Stack</span>
+          <h2>Battle-tested tools, zero bloat</h2>
+        </div>
+        <div class="grid-4 tech-grid">
+          <div class="glass glass-hover tech-tile"><span class="tech-ico">⬢</span><div><strong>Node.js 22</strong><span>LTS runtime</span></div></div>
+          <div class="glass glass-hover tech-tile"><span class="tech-ico">◆</span><div><strong>NestJS 11</strong><span>Modular REST API</span></div></div>
+          <div class="glass glass-hover tech-tile"><span class="tech-ico">TS</span><div><strong>TypeScript 6</strong><span>Strict end-to-end</span></div></div>
+          <div class="glass glass-hover tech-tile"><span class="tech-ico">⚛</span><div><strong>React 19</strong><span>15-locale Dashboard</span></div></div>
+          <div class="glass glass-hover tech-tile"><span class="tech-ico">🐘</span><div><strong>Neon Postgres</strong><span>+ SQLite local</span></div></div>
+          <div class="glass glass-hover tech-tile"><span class="tech-ico">⚡</span><div><strong>Baileys 7.2.4</strong><span>+ 5 core patches</span></div></div>
+          <div class="glass glass-hover tech-tile"><span class="tech-ico">⇄</span><div><strong>Socket.IO</strong><span>Live event stream</span></div></div>
+          <div class="glass glass-hover tech-tile"><span class="tech-ico">☁</span><div><strong>Render + CF Pages</strong><span>100% free tier</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem Bento -->
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ecosystem</span>
+          <h2>Connects to n8n, plugins &amp; your stack</h2>
+        </div>
+        <div class="eco-bento">
+          <a href="https://github.com/Shouvikdasprojects/CodeWA-n8n" target="_blank" rel="noopener" class="glass eco-card eco-featured">
+            <span class="eco-tag">Automation Nodes</span>
+            <h3>CodeWA-n8n</h3>
+            <p>Drop-in community nodes (<code>@shouvikdasprojects/n8n-nodes-codewa</code>) with trigger verification &amp; all WhatsApp actions.</p>
+            <span class="eco-link">View CodeWA-n8n →</span>
+          </a>
+          <a href="https://github.com/Shouvikdasprojects/CodeWA-plugins" target="_blank" rel="noopener" class="glass eco-card">
+            <span class="eco-tag">Worker-Thread Sandbox</span>
+            <h3>CodeWA-plugins</h3>
+            <p>12 ready-to-install extensions: Chatwoot, Typebot, FAQ bot, Supabase OTP, Google Sheets, AI responder &amp; more.</p>
+            <span class="eco-link">Browse 12 plugins →</span>
+          </a>
+          <a href="./api-reference.html" class="glass eco-card eco-tall">
+            <span class="eco-tag">REST &amp; Multi-Language</span>
+            <h3>208 API Endpoints &amp; SDKs</h3>
+            <p>Full OpenAPI coverage across 24 resource groups — call from any backend or use the built-in Swagger UI.</p>
+            <div class="eco-sdk-list mono">
+              <div><span>JS / TS</span><span>sdk/javascript</span></div>
+              <div><span>Python</span><span>sdk/python</span></div>
+              <div><span>PHP</span><span>sdk/php</span></div>
+              <div><span>Java</span><span>sdk/java</span></div>
+              <div><span>Go</span><span>sdk/go</span></div>
+            </div>
+            <span class="eco-link">Open API Reference →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why CodeWA</span>
+          <h2>CodeWA vs Paid SaaS Gateways</h2>
+        </div>
+        <div class="glass compare-wrap">
+          <table class="doc-table compare-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="col-codewa">CodeWA v1.0.1</th>
+                <th>Typical Paid SaaS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Monthly Cost</td>
+                <td class="col-codewa"><span class="badge-ok">✓ $0 / Self-hosted (MIT)</span></td>
+                <td>$25–$199+ / month</td>
+              </tr>
+              <tr>
+                <td>RAM per Session</td>
+                <td class="col-codewa"><span class="badge-ok">✓ ~30–80 MB (Baileys)</span></td>
+                <td>Opaque / shared limits</td>
+              </tr>
+              <tr>
+                <td>Docker Required?</td>
+                <td class="col-codewa"><span class="badge-ok">✓ No — native Node 22</span></td>
+                <td>N/A (vendor lock-in)</td>
+              </tr>
+              <tr>
+                <td>Anti-Ban Defaults</td>
+                <td class="col-codewa"><span class="badge-ok">✓ Pacing + Typing ON</span></td>
+                <td>Extra tier or manual</td>
+              </tr>
+              <tr>
+                <td>Data &amp; Privacy</td>
+                <td class="col-codewa"><span class="badge-ok">✓ Your own DB (Neon/SQLite)</span></td>
+                <td>Stored on 3rd-party cloud</td>
+              </tr>
+              <tr>
+                <td>Plugins &amp; n8n</td>
+                <td class="col-codewa"><span class="badge-ok">✓ Built-in sandbox + nodes</span></td>
+                <td>Limited / paid add-ons</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Changelog & Contributors -->
+    <section class="section" id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Releases &amp; Community</span>
+          <h2>What&rsquo;s new in v1.0.1</h2>
+        </div>
+        <div class="grid-2">
+          <div class="glass cl-card">
+            <div class="cl-head">
+              <span class="pill"><span class="dot pulse"></span> v1.0.1 · Latest</span>
+              <span class="mono" style="color:var(--text-muted);font-size:0.8rem;">2026-12-27</span>
+            </div>
+            <ul class="cl-list">
+              <li>Explicitly runs all <strong>5 Baileys patches</strong> on every Render deploy.</li>
+              <li>Instant <code>400</code> validation for malformed phone, group, channel &amp; LID IDs (prevents 30–60 s hangs).</li>
+              <li><code>AUTO_START_SESSIONS=true</code> boot retry with backoff + visible <code>lastError</code> on session cards.</li>
+              <li><code>lastMessageFromMe</code> chat list flag &amp; strict <code>message.ack</code> after <code>message.sent</code> ordering.</li>
+              <li>All 15 dashboard locales, tab title &amp; console logs fully branded to <strong>CodeWA</strong>.</li>
+            </ul>
+            <a href="https://github.com/Shouvikdasprojects/CodeWA/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="btn btn-glass btn-sm" style="margin-top:14px;">Full Changelog →</a>
+          </div>
+          <div class="glass cl-card">
+            <div class="cl-head">
+              <span class="pill">Contributors</span>
+              <a href="https://github.com/Shouvikdasprojects/CodeWA/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" style="color:var(--cyan-bright);font-size:0.82rem;">Contribute →</a>
+            </div>
+            <p style="color:var(--text-soft);font-size:0.92rem;margin:0 0 16px;">Every merged pull request is automatically displayed on our live contributor wall across all repositories.</p>
+            <a href="https://github.com/Shouvikdasprojects/CodeWA/graphs/contributors" target="_blank" rel="noopener" class="contrib-link">
+              <img src="https://contrib.rocks/image?repo=Shouvikdasprojects/CodeWA" alt="CodeWA Contributors" loading="lazy" />
+            </a>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
+              <a href="./api-reference.html" class="btn btn-primary btn-sm">Explore 208 API Endpoints →</a>
+              <a href="https://github.com/Shouvikdasprojects/CodeWA/blob/main/SECURITY.md" target="_blank" rel="noopener" class="btn btn-glass btn-sm">Security Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 05 / FAQ -->
     <section class="section" id="faq">
       <div class="container">
@@ -392,6 +646,43 @@ npm run dev   # API: http://localhost:2785 | UI: http://localhost:2886</code></p
         </div>
       </div>
     </section>
+    <!-- Full-Bleed Brand Community Finale -->
+    <section class="community-finale" id="community">
+      <div class="container">
+        <div class="cf-grid">
+          <div>
+            <span class="cf-eyebrow">Community · Open Source</span>
+            <h2>Built in the open with developers</h2>
+            <p class="cf-sub">Every contributor who ships code, docs, or fixes to <strong>Shouvikdasprojects/CodeWA</strong> appears automatically on our live contributor wall.</p>
+            <div class="cf-kpis">
+              <div><strong>MIT</strong><span>License</span></div>
+              <div><strong>100%</strong><span>Free Forever</span></div>
+              <div><strong>208</strong><span>API Endpoints</span></div>
+            </div>
+            <div class="cf-cta">
+              <a href="https://github.com/Shouvikdasprojects/CodeWA" target="_blank" rel="noopener" class="btn cf-btn-dark">Star on GitHub →</a>
+              <a href="./docs.html" class="btn cf-btn-outline">Read Docs</a>
+            </div>
+          </div>
+          <div class="cf-card">
+            <h3>How to contribute</h3>
+            <ol class="cf-steps">
+              <li><span>01</span> Fork <code>Shouvikdasprojects/CodeWA</code></li>
+              <li><span>02</span> Create a branch from <code>main</code></li>
+              <li><span>03</span> Make your change &amp; test cleanly</li>
+              <li><span>04</span> Check our Code of Conduct &amp; Security guide</li>
+              <li><span>05</span> Open a pull request — you&rsquo;ll appear below!</li>
+            </ol>
+          </div>
+        </div>
+        <div class="cf-people">
+          <span class="cf-eyebrow">Contributors · Shouvikdasprojects/CodeWA</span>
+          <a href="https://github.com/Shouvikdasprojects/CodeWA/graphs/contributors" target="_blank" rel="noopener" class="contrib-link">
+            <img src="https://contrib.rocks/image?repo=Shouvikdasprojects/CodeWA" alt="CodeWA Contributors" loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -411,9 +702,9 @@ npm run dev   # API: http://localhost:2785 | UI: http://localhost:2886</code></p
           <h4>Resources</h4>
           <ul>
             <li><a href="./docs.html">Documentation</a></li>
-            <li><a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">API Reference (Swagger)</a></li>
+            <li><a href="./api-reference.html">API Reference (208)</a></li>
+            <li><a href="https://codewa-api.onrender.com/api/docs" target="_blank" rel="noopener">Swagger UI</a></li>
             <li><a href="https://codewa-api.onrender.com" target="_blank" rel="noopener">Live Dashboard</a></li>
-            <li><a href="https://codewa-api.onrender.com/api/health" target="_blank" rel="noopener">API Health Status</a></li>
           </ul>
         </div>
         <div>
